@@ -8,21 +8,38 @@ import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../lib/supabase";
 
+// strip characters that have meaning in PostgREST filter syntax
+const cleanQuery = (q) => q.trim().replace(/[,()%*\\]/g, "");
+
 export default function DeckMarketplace() {
   const { theme } = useTheme();
   const { user, openSignup } = useAuth();
   const [decks, setDecks] = useState([]);
   const [status, setStatus] = useState({}); // deckId -> message
 
-  useEffect(() => {
-    supabase
+  const [query, setQuery] = useState("");
+  const [hasMore, setHasMore] = useState(false);
+  const PAGE = 30;
+
+  const load = async (offset, q) => {
+    let req = supabase
       .from("decks")
       .select("id, name, description, language, cards_count")
       .eq("is_public", true)
       .order("created_at", { ascending: false })
-      .limit(30) // shortcut: no pagination/search, add when the catalog grows
-      .then(({ data }) => setDecks(data ?? []));
-  }, []);
+      .range(offset, offset + PAGE); // one extra row tells us if there's another page
+    if (q) req = req.or(`name.ilike.%${q}%,language.ilike.%${q}%`);
+    const { data } = await req;
+    const rows = data ?? [];
+    setHasMore(rows.length > PAGE);
+    setDecks((prev) => (offset ? [...prev, ...rows.slice(0, PAGE)] : rows.slice(0, PAGE)));
+  };
+
+  useEffect(() => {
+    const q = cleanQuery(query);
+    const timer = setTimeout(() => load(0, q), 250);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const importDeck = async (id) => {
     if (!user) return openSignup();
@@ -53,6 +70,19 @@ export default function DeckMarketplace() {
           diagrams, and tags in one click.
         </p>
       </div>
+
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search decks by name or language…"
+        aria-label="Search decks"
+        className={`w-full max-w-md mx-auto block mb-10 px-4 py-3 rounded-full border text-sm bg-transparent focus:outline-none ${theme.surfaceBorder} ${theme.textPrimary}`}
+      />
+
+      {decks.length === 0 && (
+        <p className={`text-center text-sm ${theme.textMuted}`}>No decks found.</p>
+      )}
 
       {/* Deck Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -113,6 +143,14 @@ export default function DeckMarketplace() {
           </div>
         ))}
       </div>
+      {hasMore && (
+        <button
+          onClick={() => load(decks.length, cleanQuery(query))}
+          className={`mt-10 mx-auto block px-6 py-3 rounded-full text-xs font-semibold border ${theme.surfaceBorder} ${theme.textPrimary}`}
+        >
+          Load more
+        </button>
+      )}
     </section>
   );
 }

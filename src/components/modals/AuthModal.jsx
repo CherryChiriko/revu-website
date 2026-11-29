@@ -13,6 +13,8 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const redirectTo = window.location.origin;
 
   // Sync mode whenever initialMode changes (e.g. clicking Log In after Get Started)
   useEffect(() => {
@@ -25,13 +27,23 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } =
+    const { data, error } =
       mode === "signup"
-        ? await supabase.auth.signUp({ email, password })
+        ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } })
         : await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) return setError(error.message);
+    // With email confirmation on, signUp returns no session until the link is clicked.
+    if (!data.session) return setNotice("Check your inbox to confirm your email.");
     onClose();
+  };
+
+  const signInWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo },
+    });
+    if (error) setError(error.message);
   };
 
   return (
@@ -66,6 +78,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
         <div className="flex items-center justify-center mb-6">
           <button
             type="button"
+            onClick={signInWithGoogle}
             className={`space-x-2 py-2.5 px-4 rounded-xl border text-xs font-medium transition-all ${t.surface} ${t.surfaceBorder} ${t.textSecondary} ${t.textHover}`}
           >
             <FontAwesomeIcon icon={faGoogle} className="w-3.5 h-3.5" />
@@ -118,6 +131,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
           </div>
 
           {error && <p className="text-xs text-red-400">{error}</p>}
+          {notice && <p className={`text-xs ${t.textSecondary}`} role="status">{notice}</p>}
 
           <button
             type="submit"
