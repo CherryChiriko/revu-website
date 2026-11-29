@@ -1,50 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faDownload,
-  faStar,
   faLayerGroup,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
+import { useAuth } from "../../context/AuthContext";
+import { supabase } from "../../lib/supabase";
 
-export default function DeckMarketplace({ onDownloadDeck }) {
+export default function DeckMarketplace() {
   const { theme } = useTheme();
+  const { user, openSignup } = useAuth();
+  const [decks, setDecks] = useState([]);
+  const [status, setStatus] = useState({}); // deckId -> message
 
-  const featuredDecks = [
-    {
-      id: "jlpt-n5",
-      title: "JLPT N5 Core Vocabulary",
-      category: "Japanese",
-      cardsCount: 800,
-      rating: 4.9,
-      downloads: "12.4k",
-      badge: "Official",
-      description:
-        "Complete essential vocabulary with Kanji stroke tracing, example sentences, and audio clips.",
-    },
-    {
-      id: "hsk-1-2",
-      title: "HSK 1 & 2 Hanzi Master",
-      category: "Chinese",
-      cardsCount: 500,
-      rating: 4.8,
-      downloads: "8.9k",
-      badge: "Popular",
-      description:
-        "Master essential Mandarin characters with stroke order guides, Pinyin, and tone practice.",
-    },
-    {
-      id: "medical-roots",
-      title: "Medical Terminology Roots",
-      category: "Science",
-      cardsCount: 1200,
-      rating: 5.0,
-      downloads: "5.2k",
-      badge: "Curated",
-      description:
-        "Latin and Greek roots, prefixes, and suffixes tailored for medical and biology students.",
-    },
-  ];
+  useEffect(() => {
+    supabase
+      .from("decks")
+      .select("id, name, description, language, cards_count")
+      .eq("is_public", true)
+      .order("created_at", { ascending: false })
+      .limit(30) // shortcut: no pagination/search, add when the catalog grows
+      .then(({ data }) => setDecks(data ?? []));
+  }, []);
+
+  const importDeck = async (id) => {
+    if (!user) return openSignup();
+    setStatus((s) => ({ ...s, [id]: "Importing…" }));
+    const { error } = await supabase.rpc("import_deck", { p_deck_id: id });
+    setStatus((s) => ({ ...s, [id]: error ? error.message : "Added to your decks ✓" }));
+  };
 
   return (
     <section
@@ -71,7 +56,7 @@ export default function DeckMarketplace({ onDownloadDeck }) {
 
       {/* Deck Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {featuredDecks.map((deck) => (
+        {decks.map((deck) => (
           <div
             key={deck.id}
             className={`relative rounded-3xl border ${theme.surfaceBorder} ${theme.surface} p-8 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between overflow-hidden group`}
@@ -80,12 +65,7 @@ export default function DeckMarketplace({ onDownloadDeck }) {
               {/* Card Top Meta */}
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
-                  {deck.category}
-                </span>
-                <span
-                  className={`text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full border ${theme.surfaceBorder} ${theme.textMuted}`}
-                >
-                  {deck.badge}
+                  {deck.language}
                 </span>
               </div>
 
@@ -93,7 +73,7 @@ export default function DeckMarketplace({ onDownloadDeck }) {
               <h3
                 className={`text-xl font-bold ${theme.textPrimary} mb-2 group-hover:text-indigo-400 transition-colors`}
               >
-                {deck.title}
+                {deck.name}
               </h3>
               <p
                 className={`text-xs ${theme.textSecondary} leading-relaxed mb-6`}
@@ -112,24 +92,23 @@ export default function DeckMarketplace({ onDownloadDeck }) {
                     icon={faLayerGroup}
                     className="w-3.5 h-3.5 text-indigo-400"
                   />
-                  <span>{deck.cardsCount} cards</span>
+                  <span>{deck.cards_count} cards</span>
                 </div>
-                <div className="flex items-center space-x-1 text-amber-400">
-                  <FontAwesomeIcon icon={faStar} className="w-3.5 h-3.5" />
-                  <span className={`font-bold ${theme.textPrimary}`}>
-                    {deck.rating}
-                  </span>
-                </div>
-                <div>{deck.downloads} downloads</div>
               </div>
 
               <button
-                onClick={() => onDownloadDeck?.(deck.id)}
+                onClick={() => importDeck(deck.id)}
+                disabled={status[deck.id] === "Importing…"}
                 className={`w-full py-3 rounded-full text-xs font-semibold flex items-center justify-center space-x-2 transition-all duration-300 ${theme.primaryButton} shadow-md`}
               >
                 <FontAwesomeIcon icon={faDownload} className="w-3 h-3" />
                 <span>Import Deck</span>
               </button>
+              {status[deck.id] && (
+                <p className={`mt-2 text-center text-xs ${theme.textMuted}`} role="status">
+                  {status[deck.id]}
+                </p>
+              )}
             </div>
           </div>
         ))}

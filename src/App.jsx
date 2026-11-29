@@ -10,8 +10,9 @@ import FinalCTA from "./components/sections/FinalCTA";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/ui/ScrollToTop";
 // hero ok, navbar - not sticky, features - ok, finalcta ok, footer ok
-// how it works - to do, pricing - to do, deck marketplace - to do
+// how it works - to do, deck marketplace - to do
 // authmodal - to do, pricemodal - to do
+// pricing - ok for now (copywrite when we have those premium features)
 export default function App() {
   return (
     <div className="min-h-screen">
@@ -22,7 +23,7 @@ export default function App() {
           {/* <HowItWorks /> */}
           {/* <Features /> */}
           <Pricing onUpgrade={(plan) => window.openCheckout?.(plan)} />
-          {/* <DeckMarketplace onDownloadDeck={() => openAuth("signup")} /> */}
+          <DeckMarketplace />
           {/* <FinalCTA onStart={() => window.openCheckout?.("pro")} /> */}
         </main>
         <Footer />

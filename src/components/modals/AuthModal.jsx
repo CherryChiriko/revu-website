@@ -4,12 +4,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
+import { supabase } from "../../lib/supabase";
 
 export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
   const t = useTheme();
   const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   // Sync mode whenever initialMode changes (e.g. clicking Log In after Get Started)
   useEffect(() => {
@@ -18,9 +21,16 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(`${mode} submitted:`, { email, password });
+    setBusy(true);
+    setError(null);
+    const { error } =
+      mode === "signup"
+        ? await supabase.auth.signUp({ email, password })
+        : await supabase.auth.signInWithPassword({ email, password });
+    setBusy(false);
+    if (error) return setError(error.message);
     onClose();
   };
 
@@ -107,8 +117,11 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
             />
           </div>
 
+          {error && <p className="text-xs text-red-400">{error}</p>}
+
           <button
             type="submit"
+            disabled={busy}
             className={`w-full py-3.5 rounded-xl text-xs font-semibold transition-all ${t.ctaButton} shadow-lg mt-2`}
           >
             {mode === "signup" ? "Get Started Free" : "Log In"}
