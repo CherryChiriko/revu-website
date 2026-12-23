@@ -7,9 +7,12 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
+import { useTranslation } from "react-i18next";
+
 
 export default function Footer() {
   const t = useTheme();
+  const { t: tr } = useTranslation();
 
   return (
     <footer
@@ -32,8 +35,7 @@ export default function Footer() {
             <p
               className={`${t.textSecondary} text-xs sm:text-sm leading-relaxed max-w-sm`}
             >
-              Smart active recall and spaced repetition engineered to turn
-              temporary words into permanent memory.
+              {tr("footer.tagline")}
             </p>
           </div>
 
@@ -42,21 +44,21 @@ export default function Footer() {
             <h4
               className={`text-xs font-bold uppercase tracking-wider ${t.textPrimary} mb-3`}
             >
-              Product
+              {tr("footer.product")}
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               {[
-                { name: "Features", href: "#features" },
-                { name: "Interactive Demo", href: "#screens" },
-                { name: "Pricing Plans", href: "#pricing" },
-                { name: "Kanji Tracing Mode", href: "#features" },
+                { key: "features", href: "#features" },
+                { key: "demo", href: "#screens" },
+                { key: "pricing", href: "#pricing" },
+                { key: "kanji", href: "#features" },
               ].map((item) => (
-                <li key={item.name}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className={`${t.textHover} transition-colors`}
                   >
-                    {item.name}
+                    {tr(`footer.links.${item.key}`)}
                   </a>
                 </li>
               ))}
@@ -68,21 +70,21 @@ export default function Footer() {
             <h4
               className={`text-xs font-bold uppercase tracking-wider ${t.textPrimary} mb-3`}
             >
-              Resources
+              {tr("footer.resources")}
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               {[
-                { name: "How It Works", href: "#how" },
-                { name: "Spaced Repetition Science", href: "#how" },
-                { name: "Anki Importer", href: "#features" },
-                { name: "FAQ", href: "#faq" },
+                { key: "how", href: "#how" },
+                { key: "science", href: "#how" },
+                { key: "anki", href: "#features" },
+                { key: "faq", href: "#faq" },
               ].map((item) => (
-                <li key={item.name}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className={`${t.textHover} transition-colors`}
                   >
-                    {item.name}
+                    {tr(`footer.links.${item.key}`)}
                   </a>
                 </li>
               ))}
@@ -94,21 +96,21 @@ export default function Footer() {
             <h4
               className={`text-xs font-bold uppercase tracking-wider ${t.textPrimary} mb-3`}
             >
-              Legal & Support
+              {tr("footer.legal")}
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               {[
-                { name: "Terms of Service", href: "#terms" },
-                { name: "Privacy Policy", href: "#privacy" },
-                { name: "Cookie Settings", href: "#cookies" },
-                { name: "Contact Support", href: "#support" },
+                { key: "terms", href: "#terms" },
+                { key: "privacy", href: "#privacy" },
+                { key: "cookies", href: "#cookies" },
+                { key: "support", href: "#support" },
               ].map((item) => (
-                <li key={item.name}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className={`${t.textHover} transition-colors`}
                   >
-                    {item.name}
+                    {tr(`footer.links.${item.key}`)}
                   </a>
                 </li>
               ))}
@@ -120,7 +122,7 @@ export default function Footer() {
         <div
           className={`pt-4 border-t ${t.footerBorder} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs`}
         >
-          <p>© {new Date().getFullYear()} Revu App. All rights reserved.</p>
+          <p>{tr("footer.copyright", { year: new Date().getFullYear() })}</p>
 
           <div className="flex items-center space-x-3">
             {[

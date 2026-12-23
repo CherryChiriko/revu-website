@@ -2,6 +2,8 @@
 import React from "react";
 import { useTheme } from "../../context/ThemeContext";
 import Button from "../ui/Button";
+import { useTranslation } from "react-i18next";
+
 
 // Inline arrow icon component for clear deliverable scope
 function ArrowRightIcon({ className }) {
@@ -24,6 +26,7 @@ function ArrowRightIcon({ className }) {
 
 export default function Hero() {
   const t = useTheme();
+  const { t: tr } = useTranslation();
 
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden pt-16 pb-24 select-none">
@@ -35,16 +38,15 @@ export default function Hero() {
         <h1
           className={`max-w-4xl text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[1.05] ${t.textPrimary}`}
         >
-          Vocabulary that{" "}
-          <span className={t.textHighlight}>actually sticks.</span>
+          {tr("hero.titleStart")}{" "}
+          <span className={t.textHighlight}>{tr("hero.titleHighlight")}</span>
         </h1>
 
         {/* Subtitle */}
         <p
           className={`mt-8 max-w-2xl text-lg sm:text-xl font-normal leading-relaxed opacity-90 ${t.textSecondary}`}
         >
-          Revu uses smart spaced repetition to help you capture, store, and
-          effortlessly recall new words whenever you need them.
+          {tr("hero.subtitle")}
         </p>
 
         {/* Action Buttons using clean Theme-Aware Component */}
@@ -55,11 +57,11 @@ export default function Hero() {
             icon={ArrowRightIcon}
             className="w-full sm:w-auto"
           >
-            Start Building Free
+            {tr("hero.ctaPrimary")}
           </Button>
 
-          <Button href="#demo" variant="secondary" className="w-full sm:w-auto">
-            Explore Platform &rarr;
+          <Button href="#how" variant="secondary" className="w-full sm:w-auto">
+            {tr("hero.ctaSecondary")}
           </Button>
         </div>
       </div>

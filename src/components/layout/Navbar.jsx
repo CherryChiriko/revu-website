@@ -7,16 +7,20 @@ import RevuLogo from "@assets/Revu_logo.png";
 import ThemeToggle from "../ui/ThemeToggle";
 import Button from "../ui/Button";
 import NavLink from "../ui/NavLink";
+import LanguageSwitcher from "../ui/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
+
 
 const NAV_LINKS = [
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#how", key: "nav.how" },
+  { href: "#features", key: "nav.features" },
+  { href: "#decks", key: "nav.decks" },
+  { href: "#pricing", key: "nav.pricing" },
 ];
 
 export default function Navbar() {
   const t = useTheme();
+  const { t: tr } = useTranslation();
   const { openLogin, openSignup } = useAuth();
   const isScrolled = useScrolled(10);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,36 +41,37 @@ export default function Navbar() {
         <a href="#" className="flex items-center gap-3 group">
           <img
             src={RevuLogo}
-            alt="Revu Logo"
+            alt={tr("nav.logoAlt")}
             className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
         </a>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-8 whitespace-nowrap">
           {NAV_LINKS.map((link) => (
             <NavLink key={link.href} href={link.href}>
-              {link.label}
+              {tr(link.key)}
             </NavLink>
           ))}
         </div>
 
         {/* Action Buttons & Theme Controls */}
         <div className="flex items-center gap-3 sm:gap-4">
+          <LanguageSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
 
           {/* Log in Button */}
           <button
             type="button"
             onClick={openLogin}
-            className={`hidden sm:inline-flex text-sm font-medium transition-colors px-3 py-2 rounded-lg ${t.textSecondary} ${t.textHover}`}
+            className={`hidden sm:inline-flex whitespace-nowrap text-sm font-medium transition-colors px-3 py-2 rounded-lg ${t.textSecondary} ${t.textHover}`}
           >
-            Log in
+            {tr("nav.login")}
           </button>
 
           {/* Get Started CTA */}
           <Button onClick={openSignup} variant="accent" size="md">
-            Get Started
+            <span className="whitespace-nowrap">{tr("nav.getStarted")}</span>
           </Button>
 
           {/* Mobile Menu Hamburger */}
@@ -74,7 +79,8 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`p-2 rounded-lg md:hidden transition-colors ${t.textSecondary} ${t.textHover}`}
-            aria-label="Toggle Navigation Menu"
+            aria-label={tr("nav.toggleMenu")}
+            aria-expanded={mobileMenuOpen}
           >
             <svg
               className="w-6 h-6"
@@ -115,7 +121,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`transition-colors py-1 ${t.textSecondary} ${t.textHover}`}
               >
-                {link.label}
+                {tr(link.key)}
               </a>
             ))}
 
@@ -130,8 +136,9 @@ export default function Navbar() {
                 }}
                 className={`w-full text-center transition-colors py-2 rounded-lg ${t.textSecondary} ${t.textHover}`}
               >
-                Log in
+                {tr("nav.login")}
               </button>
+              <LanguageSwitcher className="self-center sm:hidden" />
             </div>
           </div>
         </div>

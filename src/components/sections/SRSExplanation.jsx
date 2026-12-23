@@ -2,35 +2,32 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBrain,
-  faClockHistory,
+  faClockRotateLeft,
   faChartLine,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
+import { useTranslation } from "react-i18next";
+import { formatPercent } from "../../lib/format";
 
 export default function SRSExplanation() {
   const { theme } = useTheme();
+  const { t, i18n } = useTranslation();
 
   const steps = [
     {
       icon: faBrain,
       step: "01",
-      title: "Initial Encoding",
-      description:
-        "When you first encounter a card, REVU sets a baseline memory strength using active recall and stroke tracing performance.",
+      id: "encoding",
     },
     {
-      icon: faClockHistory,
+      icon: faClockRotateLeft,
       step: "02",
-      title: "Calculated Decay Rate",
-      description:
-        "Our modified SuperMemo-2 algorithm predicts the exact moment your retention probability drops below 85%.",
+      id: "decay",
     },
     {
       icon: faChartLine,
       step: "03",
-      title: "Optimal Review Spacing",
-      description:
-        "Cards are served right at the verge of forgetting, resetting the decay curve and doubling your long-term memory interval.",
+      id: "spacing",
     },
   ];
 
@@ -47,13 +44,12 @@ export default function SRSExplanation() {
         <h2
           className={`text-4xl sm:text-6xl font-extrabold ${theme.textPrimary} tracking-tight leading-[1.1]`}
         >
-          How the SRS algorithm{" "}
-          <span className={theme.textHighlight}>HACKS MEMORY.</span>
+          {t("srs.titleStart")}{" "}
+          <span className={theme.textHighlight}>{t("srs.titleHighlight")}</span>
         </h2>
 
         <p className={`mt-6 text-lg ${theme.textSecondary} leading-relaxed`}>
-          Without review, humans forget 70% of new information within 24 hours.
-          REVU interrupts the decay curve at the perfect micro-second.
+          {t("srs.subtitle")}
         </p>
       </div>
 
@@ -70,16 +66,18 @@ export default function SRSExplanation() {
                   <FontAwesomeIcon icon={item.icon} className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-mono text-indigo-400 font-bold">
-                  STEP {item.step}
+                  {t("common.step", { step: item.step })}
                 </span>
               </div>
 
               <h3 className={`text-xl font-bold ${theme.textPrimary} mb-3`}>
-                {item.title}
+                {t(`srs.steps.${item.id}.title`)}
               </h3>
 
               <p className={`text-sm ${theme.textSecondary} leading-relaxed`}>
-                {item.description}
+                {t(`srs.steps.${item.id}.description`, {
+                  percent: formatPercent(0.9, i18n.resolvedLanguage),
+                })}
               </p>
             </div>
           </div>

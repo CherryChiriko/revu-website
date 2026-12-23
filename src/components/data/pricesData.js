@@ -1,64 +1,11 @@
-export const plans = [
-  {
-    id: "free",
-    name: "Free",
-    badge: "Get Started",
-    description: "Everything you need to actually learn — free forever.",
-    priceMonthly: "$0",
-    priceAnnual: "$0",
-    period: "month",
-    features: [
-      "Unlimited manual deck creation",
-      "Full spaced repetition study engine",
-      "Learn & review session modes",
-      "Streaks & basic progress tracking",
-      "Import up to 200 cards/month",
-      "1 Character Practice session per day",
-      "Free decks from the marketplace",
-      "Dark & light themes",
-    ],
-    ctaText: "Start Free",
-    ctaVariant: "secondary",
-    highlighted: false,
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    badge: "Most Popular",
-    description:
-      "For learners who study every day and want no limits.",
-    priceMonthly: "$4.99",
-    priceAnnual: "$39.99",
-    period: "month",
-    features: [
-      "Unlimited CSV, Excel & marketplace imports",
-      "Unlimited Character Practice",
-      "Weak Cards sessions for every deck",
-      "Extra themes",
-      "All avatars & photo upload",
-      "Custom deck covers",
-    ],
-    ctaText: "Upgrade to Pro",
-    ctaVariant: "primary",
-    highlighted: true,
-  },
-  {
-    id: "lifetime",
-    name: "Lifetime",
-    badge: "Early Supporter",
-    description: "Pay once, own Pro forever. Limited to Revu's early days.",
-    priceMonthly: "$89",
-    priceAnnual: "$89",
-    period: "one-time",
-    features: [
-      "Everything in Pro, forever",
-      "All future Pro features included",
-      "Locked-in early supporter pricing",
-      "Priority feature requests",
-      "Support an independent app you like",
-    ],
-    ctaText: "Become a Founding Member",
-    ctaVariant: "secondary",
-    highlighted: false,
-  },
-];
+// Prices, limits and plan contents come from the app, so the two can't disagree.
+// Edit ../revu-app/src/data/plans.js (numbers, feature lists) and its src/locales/*.json (plans.*).
+// Amounts are numbers; they are formatted per locale with Intl (see lib/format.js).
+// NOTE: prices are in USD. Switching currency per locale is a business decision
+// (real EUR price points, Stripe price IDs), not a formatting one.
+export {
+  plans,
+  PLAN_CURRENCY as CURRENCY,
+  ANNUAL_SAVINGS,
+  FREE_IMPORT_LIMIT,
+} from "@app/data/plans";

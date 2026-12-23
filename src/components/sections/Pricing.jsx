@@ -1,18 +1,24 @@
 // src/components/Pricing.jsx
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faBolt } from "@fortawesome/free-solid-svg-icons";
-import { plans } from "../data/pricesData";
+import {
+  plans,
+  CURRENCY,
+  ANNUAL_SAVINGS,
+} from "../data/pricesData";
+import { useTranslation } from "react-i18next";
+import { formatPrice, formatPercent } from "../../lib/format";
 import { useTheme } from "../../context/ThemeContext";
 import SegmentedControl from "../ui/SegmentedControl";
 
-const APP_URL = process.env.REACT_APP_APP_URL || "https://app.revu.app";
+const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
 
 export default function Pricing() {
   const [isAnnual, setIsAnnual] = useState(true);
   const theme = useTheme();
-  const navigate = useNavigate(); // only if Pricing lives inside the app's router; see note below
+  const { t, i18n } = useTranslation();
+  const lng = i18n.resolvedLanguage;
 
   const handleSelectPlan = (planId) => {
     const cycle = isAnnual ? "annual" : "monthly";
@@ -33,17 +39,16 @@ export default function Pricing() {
         <h2
           className={`text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] ${theme.textPrimary}`}
         >
-          Invest in your{" "}
+          {t("pricing.titleStart")}{" "}
           <span className={`${theme.textHighlight} block`}>
-            permanent memory.
+            {t("pricing.titleHighlight")}
           </span>
         </h2>
 
         <p
           className={`mt-6 text-lg sm:text-xl leading-relaxed font-normal ${theme.textSecondary}`}
         >
-          Start for free, upgrade when you need advanced writing tracing and
-          analytics.
+          {t("pricing.subtitle")}
         </p>
 
         <div className="mt-8 flex justify-center">
@@ -51,8 +56,14 @@ export default function Pricing() {
             value={isAnnual ? "annual" : "monthly"}
             onChange={(val) => setIsAnnual(val === "annual")}
             options={[
-              { value: "monthly", label: "Monthly" },
-              { value: "annual", label: "Annual", badge: "Save 33%" },
+              { value: "monthly", label: t("pricing.monthly") },
+              {
+                value: "annual",
+                label: t("pricing.annual"),
+                badge: t("pricing.save", {
+                  percent: formatPercent(ANNUAL_SAVINGS, lng),
+                }),
+              },
             ]}
           />
         </div>
@@ -60,7 +71,12 @@ export default function Pricing() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {plans.map((plan) => {
-          const currentPrice = isAnnual ? plan.priceAnnual : plan.priceMonthly;
+          const currentPrice = formatPrice(
+            isAnnual ? plan.priceAnnual : plan.priceMonthly,
+            CURRENCY,
+            lng,
+          );
+          const tp = (key, opts) => t(`plans.${plan.id}.${key}`, opts);
 
           const cardBgClass = plan.highlighted
             ? `${theme.cardBg} border-2 border-indigo-500 shadow-2xl shadow-indigo-500/20 lg:-translate-y-2`
@@ -76,9 +92,9 @@ export default function Pricing() {
               )}
 
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h3 className={`text-xl font-bold ${theme.textPrimary}`}>
-                    {plan.name}
+                    {tp("name")}
                   </h3>
                   <span
                     className={`text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full border ${
@@ -87,43 +103,56 @@ export default function Pricing() {
                         : `${theme.surface} ${theme.surfaceBorder} ${theme.textSecondary}`
                     }`}
                   >
-                    {plan.badge}
+                    {tp("badge")}
                   </span>
                 </div>
 
                 <p
                   className={`text-xs ${theme.textSecondary} leading-relaxed min-h-[36px]`}
                 >
-                  {plan.description}
+                  {tp("description")}
                 </p>
 
-                <div className="my-6 flex items-baseline space-x-2">
+                <div className="my-6 flex flex-wrap items-baseline gap-x-2">
                   <span
-                    className={`text-5xl font-extrabold ${theme.textPrimary} tracking-tight`}
+                    className={`text-5xl lg:text-4xl xl:text-5xl font-extrabold ${theme.textPrimary} tracking-tight whitespace-nowrap`}
                   >
                     {currentPrice}
                   </span>
                   <span
                     className={`text-xs ${theme.textSecondary} font-medium`}
                   >
-                    / {plan.id === "lifetime" ? "one-time" : plan.period}
+                    {t(
+                      plan.period === "one-time"
+                        ? "pricing.oneTime"
+                        : isAnnual && plan.priceAnnual > 0
+                          ? "pricing.perYear"
+                          : "pricing.perMonth",
+                    )}
                   </span>
+                  {plan.id === "pro" && isAnnual && (
+                    <span className={`w-full mt-2 text-xs ${theme.textSecondary}`}>
+                      {t("plans.modal.equivalent", {
+                        price: formatPrice(plan.priceAnnual / 12, CURRENCY, lng),
+                      })}
+                    </span>
+                  )}
                 </div>
 
                 <div className={`border-t ${theme.cardBorder} pt-6 mb-8`}>
                   <p
                     className={`text-xs font-bold ${theme.textPrimary} uppercase tracking-wider mb-4`}
                   >
-                    What's included:
+                    {t("pricing.included")}
                   </p>
                   <ul className="space-y-3">
-                    {plan.features.map((feature, idx) => (
+                    {plan.features.map((feature) => (
                       <li
-                        key={idx}
-                        className={`flex items-center space-x-3 text-sm ${theme.textSecondary}`}
+                        key={feature.key}
+                        className={`flex items-start gap-3 text-sm ${theme.textSecondary}`}
                       >
                         <div
-                          className={`shrink-0 w-4 h-4 rounded-full flex items-center justify-center border ${
+                          className={`shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center border ${
                             plan.highlighted
                               ? "bg-indigo-500/15 border-indigo-500/30"
                               : "bg-indigo-500/10 border-indigo-500/20"
@@ -134,7 +163,14 @@ export default function Pricing() {
                             className={`w-2.5 h-2.5 ${theme.textAccent}`}
                           />
                         </div>
-                        <span>{feature}</span>
+                        <span>
+                          {tp(
+                            `features.${feature.key}`,
+                            feature.count != null
+                              ? { count: feature.count }
+                              : undefined,
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -143,15 +179,15 @@ export default function Pricing() {
 
               <button
                 onClick={() => handleSelectPlan(plan.id)}
-                className={`w-full py-4 rounded-full text-sm font-semibold transition-all duration-300 flex items-center justify-center space-x-2 ${
-                  plan.ctaVariant === "primary"
+                className={`w-full py-4 px-4 rounded-full text-sm text-center font-semibold transition-all duration-300 flex items-center justify-center space-x-2 ${
+                  plan.highlighted
                     ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-[length:200%_auto] text-white hover:bg-right shadow-[0_0_25px_rgba(124,108,240,0.4)] hover:scale-[1.02]"
                     : `${theme.surface} border ${theme.surfaceBorder} ${theme.textPrimary} ${theme.textHover}`
                 }`}
               >
-                <span>{plan.ctaText}</span>
+                <span>{tp("cta")}</span>
                 {plan.highlighted && (
-                  <FontAwesomeIcon icon={faBolt} className="w-3.5 h-3.5 ml-1" />
+                  <FontAwesomeIcon icon={faBolt} className="w-3.5 h-3.5 ms-1" />
                 )}
               </button>
             </div>

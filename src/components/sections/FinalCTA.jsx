@@ -5,9 +5,14 @@ import {
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
+import { useAuth } from "../../context/AuthContext";
+import { useTranslation } from "react-i18next";
 
-export default function FinalCTA({ onStart }) {
+
+export default function FinalCTA() {
   const theme = useTheme();
+  const { t } = useTranslation();
+  const { openSignup } = useAuth();
 
   return (
     <section className="relative py-20 px-6 max-w-7xl mx-auto overflow-hidden select-none">
@@ -23,9 +28,9 @@ export default function FinalCTA({ onStart }) {
           <h2
             className={`text-4xl sm:text-6xl font-extrabold ${theme.darkTextPrimary} tracking-tight leading-[1.1]`}
           >
-            Learn faster{" "}
+            {t("cta.titleStart")}{" "}
             <span className={`block ${theme.textHighlight}`}>
-              without the burnout
+              {t("cta.titleHighlight")}
             </span>
           </h2>
 
@@ -33,29 +38,21 @@ export default function FinalCTA({ onStart }) {
           <p
             className={`mt-6 text-lg sm:text-xl ${theme.darkTextSecondary} leading-relaxed font-normal max-w-2xl`}
           >
-            Join thousands of learners using Revu's smart spaced repetition to
-            make new vocabulary stick — for good.
+            {t("cta.subtitle")}
           </p>
 
           {/* Action Buttons */}
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
             <button
-              onClick={() => onStart?.("pro")}
+              onClick={openSignup}
               className="group relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_30px_rgba(124,108,240,0.5)] bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-[length:200%_auto] hover:bg-right hover:scale-[1.02]"
             >
-              <span>Get Started Free</span>
+              <span>{t("cta.start")}</span>
               <FontAwesomeIcon
                 icon={faArrowRight}
-                className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1"
+                className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100"
               />
             </button>
-
-            <a
-              href="#pricing"
-              className={`w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-medium border ${theme.darkSurfaceBorder} ${theme.darkSurface} ${theme.darkTextPrimary} backdrop-blur-md transition-all duration-200 ${theme.darkSurfaceHover}`}
-            >
-              View Pricing & Plans
-            </a>
           </div>
 
           {/* Trust Badges / Guarantees */}
@@ -67,12 +64,10 @@ export default function FinalCTA({ onStart }) {
                 icon={faShieldHalved}
                 className="text-indigo-400"
               />
-              <span>No credit card required</span>
+              <span>{t("cta.noCard")}</span>
             </div>
             <span>•</span>
-            <span>Free tier forever</span>
-            <span>•</span>
-            <span>14-day Pro trial</span>
+            <span>{t("cta.freeForever")}</span>
           </div>
         </div>
       </div>

@@ -5,9 +5,12 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { supabase } from "../../lib/supabase";
+import { useTranslation } from "react-i18next";
+
 
 export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
   const t = useTheme();
+  const { t: tr } = useTranslation();
   const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,7 +37,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
     setBusy(false);
     if (error) return setError(error.message);
     // With email confirmation on, signUp returns no session until the link is clicked.
-    if (!data.session) return setNotice("Check your inbox to confirm your email.");
+    if (!data.session) return setNotice(tr("auth.checkInbox"));
     onClose();
   };
 
@@ -56,8 +59,8 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
         <button
           type="button"
           onClick={onClose}
-          className={`absolute top-6 right-6 p-2 rounded-full transition-colors ${t.textSecondary} ${t.textHover}`}
-          aria-label="Close modal"
+          className={`absolute top-6 end-6 p-2 rounded-full transition-colors ${t.textSecondary} ${t.textHover}`}
+          aria-label={tr("auth.close")}
         >
           <FontAwesomeIcon icon={faXmark} className="w-4 h-4" />
         </button>
@@ -65,12 +68,10 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
         {/* Modal Header */}
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold tracking-tight">
-            {mode === "signup" ? "Create your account" : "Welcome back"}
+            {tr(mode === "signup" ? "auth.signupTitle" : "auth.loginTitle")}
           </h3>
           <p className={`text-xs mt-1 ${t.textSecondary}`}>
-            {mode === "signup"
-              ? "Sign up to import decks and track your retention."
-              : "Log in to access your saved decks and progress."}
+            {tr(mode === "signup" ? "auth.signupSubtitle" : "auth.loginSubtitle")}
           </p>
         </div>
 
@@ -92,7 +93,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
           <span
             className={`absolute px-3 text-[10px] uppercase font-bold tracking-wider ${t.cardBg} ${t.textMuted}`}
           >
-            or with email
+            {tr("auth.orEmail")}
           </span>
         </div>
 
@@ -102,14 +103,14 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
             <label
               className={`block text-xs font-semibold mb-1.5 ${t.textSecondary}`}
             >
-              Email Address
+              {tr("auth.email")}
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder={tr("auth.emailPlaceholder")}
               className={`w-full px-4 py-3 rounded-xl border text-xs transition-colors focus:outline-none ${t.inputBg} ${t.inputBorder} ${t.textPrimary}`}
             />
           </div>
@@ -118,7 +119,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
             <label
               className={`block text-xs font-semibold mb-1.5 ${t.textSecondary}`}
             >
-              Password
+              {tr("auth.password")}
             </label>
             <input
               type="password"
@@ -138,23 +139,21 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
             disabled={busy}
             className={`w-full py-3.5 rounded-xl text-xs font-semibold transition-all ${t.ctaButton} shadow-lg mt-2`}
           >
-            {mode === "signup" ? "Get Started Free" : "Log In"}
+            {tr(mode === "signup" ? "auth.submitSignup" : "auth.submitLogin")}
           </button>
         </form>
 
         {/* Toggle Mode Footer */}
         <div className="text-center mt-6 text-xs">
           <span className={t.textSecondary}>
-            {mode === "signup"
-              ? "Already have an account?"
-              : "Don't have an account?"}{" "}
+            {tr(mode === "signup" ? "auth.haveAccount" : "auth.noAccount")}{" "}
           </span>
           <button
             type="button"
             onClick={() => setMode(mode === "signup" ? "login" : "signup")}
-            className="font-bold text-indigo-400 hover:underline ml-1"
+            className="font-bold text-indigo-400 hover:underline ms-1"
           >
-            {mode === "signup" ? "Log in" : "Sign up"}
+            {tr(mode === "signup" ? "auth.switchToLogin" : "auth.switchToSignup")}
           </button>
         </div>
       </div>

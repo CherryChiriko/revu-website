@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "title": "Revu — Learn characters that stick"
+  },
+  "common": {
+    "step": "Step {{step}}",
+    "close": "Close"
+  },
+  "nav": {
+    "how": "How it works",
+    "features": "Features",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "getStarted": "Get Started",
+    "toggleMenu": "Toggle navigation menu",
+    "logoAlt": "Revu logo",
+    "language": "Language",
+    "decks": "Decks"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "scrollToTop": "Scroll to top",
+  "hero": {
+    "titleStart": "Vocabulary that",
+    "titleHighlight": "actually sticks.",
+    "subtitle": "Revu uses smart spaced repetition to help you capture, store, and effortlessly recall new words whenever you need them.",
+    "ctaPrimary": "Start Building Free",
+    "ctaSecondary": "Explore Platform →"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Remember vocabulary effortlessly.",
+    "subtitle": "Five ways to study every card, all scheduled by the same spaced-repetition engine.",
+    "modes": {
+      "flip": {
+        "title": "Flip cards",
+        "badge": "Recall",
+        "description": "See the prompt, recall the answer in your head, then flip to check and rate how well you knew it."
+      },
+      "type": {
+        "title": "Type the answer",
+        "badge": "Typing",
+        "description": "Type what you remember and Revu checks it for you, so you can't fool yourself."
+      },
+      "quiz": {
+        "title": "Multiple choice",
+        "badge": "Quiz",
+        "description": "Pick the right meaning from four options. A gentle way to start on brand-new words."
+      },
+      "write": {
+        "title": "Freehand writing",
+        "badge": "Writing",
+        "description": "Write your answer by hand on screen, then compare it with the card."
+      },
+      "character": {
+        "title": "Character strokes",
+        "badge": "Characters",
+        "description": "Watch each hanzi or kanji draw itself in the right stroke order, then trace it from an outline and from memory."
+      }
+    },
+    "demo": {
+      "correct": "Correct",
+      "flip": {
+        "answer": "to love"
+      },
+      "type": {
+        "answer": "eight"
+      },
+      "quiz": {
+        "options": [
+          "fire",
+          "water",
+          "tree",
+          "mountain"
+        ]
+      },
+      "write": {
+        "answer": "cat"
+      },
+      "character": {
+        "answer": "good"
+      }
+    }
+  },
+  "srs": {
+    "titleStart": "How the SRS algorithm",
+    "titleHighlight": "HACKS MEMORY.",
+    "subtitle": "Without review, most new words fade within days. Revu brings each card back right before you're likely to forget it.",
+    "steps": {
+      "encoding": {
+        "title": "Your first answer",
+        "description": "The first time you study a card, how you rate your answer (Again, Hard, Good or Easy) sets its starting memory strength."
+      },
+      "decay": {
+        "title": "Calculated Decay Rate",
+        "description": "FSRS models your memory of every card and estimates when your chance of recalling it falls to about {{percent}}."
+      },
+      "spacing": {
+        "title": "Optimal Review Spacing",
+        "description": "Cards come back just before you're likely to forget them. Each successful review makes the next gap longer."
+      }
+    }
+  },
+  "features": {
+    "titleStart": "Everything you need to make words",
+    "titleHighlight": "unforgettable.",
+    "subtitle": "Designed around cognitive science principles to turn transient vocabulary into permanent memory.",
+    "items": {
+      "active-recall": {
+        "badge": "Active Recall",
+        "title": "Interactive Study Cards",
+        "description": "Flip, type, choose or write your answer, then rate how well you knew it. Your ratings decide when each card comes back."
+      },
+      "spaced-repetition": {
+        "badge": "Smart Algorithm",
+        "title": "Spaced Repetition Engine",
+        "description": "Powered by FSRS, the open-source scheduler used by Anki. It estimates how likely you are to remember each card and brings it back before that drops below {{percent}}."
+      },
+      "streak": {
+        "badge": "Streak",
+        "title": "Streak Protection",
+        "description": "Revu freezes your streak when there isn't meaningful work available, instead of punishing you for it. Your habit stays intact."
+      },
+      "writing-mode": {
+        "badge": "Writing Mode",
+        "title": "Character Support",
+        "description": "Master characters by practicing stroke order with our interactive tracing canvas. Receive immediate accuracy feedback."
+      },
+      "import-deck": {
+        "badge": "Import",
+        "title": "Deck Import",
+        "description": "Import from CSV or Excel, map columns, build decks or merge instantly with automatic data validation before it hits a card."
+      },
+      "user-settings": {
+        "badge": "Personalization",
+        "title": "Custom Settings & Cockpit Controls",
+        "description": "Adjust autoflip timing, character animation speed, daily goals, themes, and avatars to match your personal learning pace."
+      }
+    }
+  },
+  "pricing": {
+    "titleStart": "Invest in your",
+    "titleHighlight": "permanent memory.",
+    "subtitle": "Learn and review for free. Go Pro for unlimited new characters, imports and Weak Cards sessions.",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "save": "Save {{percent}}",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "oneTime": "/ one-time",
+    "included": "What's included:"
+  },
+  "decks": {
+    "titleStart": "Deck",
+    "titleHighlight": "Marketplace.",
+    "subtitle": "Pick a ready-made deck and add it to Revu in one click. Official decks come with audio, and Chinese decks include pinyin and stroke order.",
+    "searchPlaceholder": "Search by name or language…",
+    "searchLabel": "Search decks",
+    "filterLabel": "Filter by language",
+    "all": "All",
+    "official": "Official",
+    "community": "Community",
+    "empty": "No decks match your search.",
+    "none": "Decks are coming soon.",
+    "error": "We couldn’t load the decks.",
+    "retry": "Try again",
+    "loading": "Loading decks…",
+    "cardCount_one": "{{count, number}} card",
+    "cardCount_other": "{{count, number}} cards",
+    "freePlan": "On the Free plan you can add up to {{count, number}} cards a month across all decks. Pro has no limit.",
+    "partial": "Free plan: {{count, number}} cards now, then up to {{count, number}} more each month.",
+    "proOnly": "More than {{count, number}} cards: needs Pro.",
+    "import": "Add to Revu",
+    "loadMore": "Load more"
+  },
+  "cta": {
+    "titleStart": "Learn faster",
+    "titleHighlight": "without the burnout",
+    "subtitle": "Pick a deck or make your own. Revu’s spaced repetition decides what to review and when.",
+    "start": "Get Started Free",
+    "noCard": "No credit card required",
+    "freeForever": "Free tier forever"
+  },
+  "footer": {
+    "tagline": "Smart active recall and spaced repetition engineered to turn temporary words into permanent memory.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal & Support",
+    "links": {
+      "features": "Features",
+      "demo": "Interactive Demo",
+      "pricing": "Pricing Plans",
+      "kanji": "Kanji Tracing Mode",
+      "how": "How It Works",
+      "science": "Spaced Repetition Science",
+      "anki": "CSV & Excel Import",
+      "faq": "FAQ",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Settings",
+      "support": "Contact Support"
+    },
+    "copyright": "© {{year}} Revu App. All rights reserved."
+  },
+  "auth": {
+    "signupTitle": "Create your account",
+    "loginTitle": "Welcome back",
+    "signupSubtitle": "Sign up to import decks and track your retention.",
+    "loginSubtitle": "Log in to access your saved decks and progress.",
+    "orEmail": "or with email",
+    "email": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "submitSignup": "Get Started Free",
+    "submitLogin": "Log In",
+    "checkInbox": "Check your inbox to confirm your email.",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "switchToLogin": "Log in",
+    "switchToSignup": "Sign up",
+    "close": "Close modal"
+  },
+  "payment": {
+    "eyebrow": "Checkout",
+    "title": "Upgrade to Revu {{plan}}",
+    "subtitle": "Unlimited new characters, imports and Weak Cards sessions.",
+    "annualSave": "Annual (Save {{percent}})",
+    "monthly": "Monthly",
+    "oneTimePayment": "One-time payment",
+    "billedAnnual": "Billed annually",
+    "billedMonthly": "Billed monthly",
+    "perYearShort": "/ yr",
+    "perMonthShort": "/ mo",
+    "redirecting": "Redirecting to secure checkout…",
+    "continue": "Continue to Secure Checkout",
+    "secure": "Payment handled securely by Stripe. Cancel anytime.",
+    "close": "Close payment modal",
+    "secureOneTime": "One-time payment, handled securely by Stripe."
+  }
+}

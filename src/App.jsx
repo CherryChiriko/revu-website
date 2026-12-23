@@ -3,6 +3,7 @@ import Navbar from "./components/layout/Navbar";
 import Background from "./context/Background";
 import Hero from "./components/sections/Hero";
 import HowItWorks from "./components/sections/HowItWorks";
+import SRSExplanation from "./components/sections/SRSExplanation";
 import Features from "./components/sections/Features";
 import Pricing from "./components/sections/Pricing";
 import DeckMarketplace from "./components/sections/DeckMarketplace";
@@ -19,12 +20,13 @@ export default function App() {
       <Background>
         <Navbar />
         <main>
-          {/* <Hero /> */}
-          {/* <HowItWorks /> */}
-          {/* <Features /> */}
-          <Pricing onUpgrade={(plan) => window.openCheckout?.(plan)} />
+          <Hero />
+          <HowItWorks />
+          <SRSExplanation />
+          <Features />
           <DeckMarketplace />
-          {/* <FinalCTA onStart={() => window.openCheckout?.("pro")} /> */}
+          <Pricing />
+          <FinalCTA />
         </main>
         <Footer />
         <ScrollToTop />

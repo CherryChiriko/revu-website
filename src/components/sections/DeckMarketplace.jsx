@@ -1,156 +1,249 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faDownload,
+  faCircleCheck,
+  faCircleInfo,
   faLayerGroup,
+  faPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
-import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../lib/supabase";
+import { useTranslation } from "react-i18next";
+import { FREE_IMPORT_LIMIT } from "../data/pricesData";
+
+// Importing happens in the app: it asks the user to sign in if needed, shows the free plan
+// limit for their account, then adds the deck.
+const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
+const PAGE = 30;
 
 // strip characters that have meaning in PostgREST filter syntax
 const cleanQuery = (q) => q.trim().replace(/[,()%*\\]/g, "");
 
 export default function DeckMarketplace() {
   const { theme } = useTheme();
-  const { user, openSignup } = useAuth();
+  const { t } = useTranslation();
   const [decks, setDecks] = useState([]);
-  const [status, setStatus] = useState({}); // deckId -> message
-
+  const [status, setStatus] = useState("loading"); // loading | ready | error
+  const [languages, setLanguages] = useState([]);
+  const [language, setLanguage] = useState(null); // null = all
   const [query, setQuery] = useState("");
   const [hasMore, setHasMore] = useState(false);
-  const PAGE = 30;
+  const request = useRef(0); // ignore answers that arrive after a newer search
 
-  const load = async (offset, q) => {
+  const load = async (offset = 0) => {
+    const id = ++request.current;
+    const q = cleanQuery(query);
     let req = supabase
       .from("decks")
-      .select("id, name, description, language, cards_count")
+      .select("id, name, description, language, cards_count, is_official")
       .eq("is_public", true)
-      .order("created_at", { ascending: false })
+      .order("is_official", { ascending: false })
+      .order("name")
       .range(offset, offset + PAGE); // one extra row tells us if there's another page
+    if (language) req = req.eq("language", language);
     if (q) req = req.or(`name.ilike.%${q}%,language.ilike.%${q}%`);
-    const { data } = await req;
-    const rows = data ?? [];
-    setHasMore(rows.length > PAGE);
-    setDecks((prev) => (offset ? [...prev, ...rows.slice(0, PAGE)] : rows.slice(0, PAGE)));
+
+    const { data, error } = await req;
+    if (id !== request.current) return;
+    if (error) return setStatus("error");
+
+    const rows = data.slice(0, PAGE);
+    setHasMore(data.length > PAGE);
+    setDecks((prev) => (offset ? [...prev, ...rows] : rows));
+    // Languages found so far, so the filter doesn't shrink when it is used
+    setLanguages((prev) =>
+      [...new Set([...prev, ...rows.map((d) => d.language)])]
+        .filter(Boolean)
+        .sort(),
+    );
+    setStatus("ready");
   };
 
   useEffect(() => {
-    const q = cleanQuery(query);
-    const timer = setTimeout(() => load(0, q), 250);
+    const timer = setTimeout(() => load(), query ? 250 : 0);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, language]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const importDeck = async (id) => {
-    if (!user) return openSignup();
-    setStatus((s) => ({ ...s, [id]: "Importing…" }));
-    const { error } = await supabase.rpc("import_deck", { p_deck_id: id });
-    setStatus((s) => ({ ...s, [id]: error ? error.message : "Added to your decks ✓" }));
-  };
+  const isFiltered = Boolean(query || language);
 
   return (
     <section
       id="decks"
-      className="relative py-28 px-6 max-w-7xl mx-auto overflow-hidden select-none"
+      className="relative py-28 px-6 max-w-7xl mx-auto overflow-hidden scroll-mt-10"
     >
       {/* Background Accent Glow */}
       <div className="absolute top-1/3 right-1/4 w-[500px] h-[300px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
 
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
+      <div className="relative text-center max-w-3xl mx-auto mb-10">
         <h2
           className={`text-4xl sm:text-6xl font-extrabold ${theme.textPrimary} tracking-tight leading-[1.1]`}
         >
-          Ready-to-study{" "}
-          <span className={theme.textHighlight}>PRESET DECKS.</span>
+          {t("decks.titleStart")}{" "}
+          <span className={theme.textHighlight}>
+            {t("decks.titleHighlight")}
+          </span>
         </h2>
-
         <p className={`mt-6 text-lg ${theme.textSecondary} leading-relaxed`}>
-          Skip manual card creation. Download pre-built decks with audio, stroke
-          diagrams, and tags in one click.
+          {t("decks.subtitle")}
         </p>
       </div>
 
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search decks by name or language…"
-        aria-label="Search decks"
-        className={`w-full max-w-md mx-auto block mb-10 px-4 py-3 rounded-full border text-sm bg-transparent focus:outline-none ${theme.surfaceBorder} ${theme.textPrimary}`}
-      />
-
-      {decks.length === 0 && (
-        <p className={`text-center text-sm ${theme.textMuted}`}>No decks found.</p>
-      )}
-
-      {/* Deck Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {decks.map((deck) => (
+      <div className="relative flex flex-col items-center gap-4 mb-8">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("decks.searchPlaceholder")}
+          aria-label={t("decks.searchLabel")}
+          className={`w-full max-w-md px-4 py-3 rounded-full border text-sm bg-transparent focus:outline-none focus:border-indigo-500 ${theme.surfaceBorder} ${theme.textPrimary}`}
+        />
+        {languages.length > 1 && (
           <div
-            key={deck.id}
-            className={`relative rounded-3xl border ${theme.surfaceBorder} ${theme.surface} p-8 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between overflow-hidden group`}
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label={t("decks.filterLabel")}
           >
-            <div>
-              {/* Card Top Meta */}
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
-                  {deck.language}
-                </span>
-              </div>
-
-              {/* Title & Description */}
-              <h3
-                className={`text-xl font-bold ${theme.textPrimary} mb-2 group-hover:text-indigo-400 transition-colors`}
-              >
-                {deck.name}
-              </h3>
-              <p
-                className={`text-xs ${theme.textSecondary} leading-relaxed mb-6`}
-              >
-                {deck.description}
-              </p>
-            </div>
-
-            {/* Bottom Details & Download Button */}
-            <div>
-              <div
-                className={`flex items-center justify-between text-xs ${theme.textMuted} border-t ${theme.surfaceBorder} pt-4 mb-6`}
-              >
-                <div className="flex items-center space-x-1">
-                  <FontAwesomeIcon
-                    icon={faLayerGroup}
-                    className="w-3.5 h-3.5 text-indigo-400"
-                  />
-                  <span>{deck.cards_count} cards</span>
-                </div>
-              </div>
-
+            {[null, ...languages].map((lang) => (
               <button
-                onClick={() => importDeck(deck.id)}
-                disabled={status[deck.id] === "Importing…"}
-                className={`w-full py-3 rounded-full text-xs font-semibold flex items-center justify-center space-x-2 transition-all duration-300 ${theme.primaryButton} shadow-md`}
+                key={lang ?? "all"}
+                type="button"
+                aria-pressed={language === lang}
+                onClick={() => setLanguage(lang)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  language === lang
+                    ? "bg-indigo-600 border-indigo-600 text-white"
+                    : `${theme.surfaceBorder} ${theme.textSecondary}`
+                }`}
               >
-                <FontAwesomeIcon icon={faDownload} className="w-3 h-3" />
-                <span>Import Deck</span>
+                {lang ?? t("decks.all")}
               </button>
-              {status[deck.id] && (
-                <p className={`mt-2 text-center text-xs ${theme.textMuted}`} role="status">
-                  {status[deck.id]}
-                </p>
-              )}
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
-      {hasMore && (
-        <button
-          onClick={() => load(decks.length, cleanQuery(query))}
-          className={`mt-10 mx-auto block px-6 py-3 rounded-full text-xs font-semibold border ${theme.surfaceBorder} ${theme.textPrimary}`}
+        )}
+        <p
+          className={`flex items-start gap-2 text-sm text-center ${theme.textSecondary}`}
         >
-          Load more
-        </button>
-      )}
+          <FontAwesomeIcon
+            icon={faCircleInfo}
+            className="mt-1 text-indigo-400"
+          />
+          {t("decks.freePlan", { count: FREE_IMPORT_LIMIT })}
+        </p>
+      </div>
+
+      <div className="relative" aria-live="polite">
+        {status === "error" && (
+          <div className={`text-center text-sm ${theme.textSecondary}`}>
+            <p>{t("decks.error")}</p>
+            <button
+              type="button"
+              onClick={() => load()}
+              className="mt-3 underline font-semibold"
+            >
+              {t("decks.retry")}
+            </button>
+          </div>
+        )}
+        {status !== "error" && decks.length === 0 && (
+          <p className={`text-center text-sm ${theme.textSecondary}`}>
+            {t(
+              status === "loading"
+                ? "decks.loading"
+                : isFiltered
+                  ? "decks.empty"
+                  : "decks.none",
+            )}
+          </p>
+        )}
+
+        {status !== "error" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {decks.map((deck) => {
+              const count = deck.cards_count ?? 0;
+              return (
+                <li
+                  key={deck.id}
+                  className={`rounded-3xl border ${theme.cardBorder} ${theme.cardBg} p-6 flex flex-col`}
+                >
+                  <div
+                    className={`flex items-center justify-between gap-3 text-xs ${theme.textSecondary}`}
+                  >
+                    <span className="font-semibold">{deck.language}</span>
+                    <span className="flex items-center gap-1.5">
+                      {deck.is_official && (
+                        <FontAwesomeIcon
+                          icon={faCircleCheck}
+                          className="text-indigo-400"
+                        />
+                      )}
+                      {t(
+                        deck.is_official ? "decks.official" : "decks.community",
+                      )}
+                    </span>
+                  </div>
+
+                  <h3
+                    dir="auto"
+                    className={`mt-4 text-xl font-bold break-words ${theme.textPrimary}`}
+                  >
+                    {deck.name}
+                  </h3>
+                  <p
+                    dir="auto"
+                    className={`mt-2 text-sm leading-relaxed ${theme.textSecondary}`}
+                  >
+                    {deck.description}
+                  </p>
+
+                  <div className="mt-auto pt-6">
+                    <p
+                      className={`flex items-center gap-2 text-sm font-semibold ${theme.textPrimary}`}
+                    >
+                      <FontAwesomeIcon
+                        icon={faLayerGroup}
+                        className="text-indigo-400"
+                      />
+                      {t("decks.cardCount", { count })}
+                    </p>
+                    {count > FREE_IMPORT_LIMIT && (
+                      <p
+                        className={`mt-1 text-xs leading-relaxed ${theme.textSecondary}`}
+                      >
+                        {t(
+                          deck.is_official ? "decks.partial" : "decks.proOnly",
+                          {
+                            count: FREE_IMPORT_LIMIT,
+                          },
+                        )}
+                      </p>
+                    )}
+                    <a
+                      href={`${APP_URL}/import/deck/${deck.id}`}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${t("decks.import")} – ${deck.name}`}
+                      className="mt-4 w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 text-white bg-indigo-600 hover:bg-indigo-500 transition-colors"
+                    >
+                      <FontAwesomeIcon icon={faPlus} className="w-3 h-3" />
+                      {t("decks.import")}
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        {status === "ready" && hasMore && (
+          <button
+            type="button"
+            onClick={() => load(decks.length)}
+            className={`mt-10 mx-auto block px-6 py-3 rounded-full text-sm font-semibold border ${theme.surfaceBorder} ${theme.textPrimary}`}
+          >
+            {t("decks.loadMore")}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

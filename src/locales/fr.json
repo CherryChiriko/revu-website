@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "title": "Revu — Des caractères qui restent en mémoire"
+  },
+  "common": {
+    "step": "Étape {{step}}",
+    "close": "Fermer"
+  },
+  "nav": {
+    "how": "Comment ça marche",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "login": "Se connecter",
+    "getStarted": "Commencer",
+    "toggleMenu": "Afficher ou masquer le menu",
+    "logoAlt": "Logo Revu",
+    "language": "Langue",
+    "decks": "Paquets"
+  },
+  "theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
+  "scrollToTop": "Remonter en haut de la page",
+  "hero": {
+    "titleStart": "Un vocabulaire qui",
+    "titleHighlight": "reste vraiment.",
+    "subtitle": "Revu s’appuie sur la répétition espacée intelligente pour vous aider à mémoriser de nouveaux mots et à vous en souvenir sans effort, au moment où vous en avez besoin.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "Découvrir la plateforme →"
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "Retenez votre vocabulaire sans effort.",
+    "subtitle": "Cinq façons d’étudier chaque carte, toutes planifiées par le même moteur de répétition espacée.",
+    "modes": {
+      "flip": {
+        "title": "Cartes recto verso",
+        "badge": "Rappel",
+        "description": "Lisez la question, retrouvez la réponse de tête, puis retournez la carte pour vérifier et évaluer votre réponse."
+      },
+      "type": {
+        "title": "Saisie de la réponse",
+        "badge": "Saisie",
+        "description": "Tapez ce dont vous vous souvenez : Revu vérifie pour vous, impossible de vous mentir à vous-même."
+      },
+      "quiz": {
+        "title": "Choix multiple",
+        "badge": "Quiz",
+        "description": "Choisissez le bon sens parmi quatre propositions. Une façon douce d’aborder les mots tout nouveaux."
+      },
+      "write": {
+        "title": "Écriture à main levée",
+        "badge": "Écriture",
+        "description": "Écrivez votre réponse à la main sur l’écran, puis comparez-la avec la carte."
+      },
+      "character": {
+        "title": "Tracé des caractères",
+        "badge": "Caractères",
+        "description": "Regardez chaque hanzi ou kanji se tracer dans le bon ordre des traits, puis reproduisez-le sur un modèle et de mémoire."
+      }
+    },
+    "demo": {
+      "correct": "Correct",
+      "flip": {
+        "answer": "aimer"
+      },
+      "type": {
+        "answer": "huit"
+      },
+      "quiz": {
+        "options": [
+          "feu",
+          "eau",
+          "arbre",
+          "montagne"
+        ]
+      },
+      "write": {
+        "answer": "chat"
+      },
+      "character": {
+        "answer": "bien"
+      }
+    }
+  },
+  "srs": {
+    "titleStart": "Comment l’algorithme SRS",
+    "titleHighlight": "DÉJOUE L’OUBLI.",
+    "subtitle": "Sans révision, la plupart des mots nouveaux s’effacent en quelques jours. Revu vous représente chaque carte juste avant que vous ne risquiez de l’oublier.",
+    "steps": {
+      "encoding": {
+        "title": "Votre première réponse",
+        "description": "La première fois que vous étudiez une carte, votre évaluation (À revoir, Difficile, Bien ou Facile) fixe sa force de mémorisation de départ."
+      },
+      "decay": {
+        "title": "Calcul de l’oubli",
+        "description": "FSRS modélise votre mémoire de chaque carte et estime le moment où votre probabilité de vous en souvenir tombe à environ {{percent}}."
+      },
+      "spacing": {
+        "title": "Espacement optimal des révisions",
+        "description": "Les cartes reviennent juste avant que vous ne risquiez de les oublier. Chaque révision réussie allonge l’intervalle suivant."
+      }
+    }
+  },
+  "features": {
+    "titleStart": "Tout ce qu’il vous faut pour rendre les mots",
+    "titleHighlight": "inoubliables.",
+    "subtitle": "Conçu selon les principes des sciences cognitives pour transformer un vocabulaire éphémère en mémoire durable.",
+    "items": {
+      "active-recall": {
+        "badge": "Rappel actif",
+        "title": "Cartes d’étude interactives",
+        "description": "Retournez la carte, tapez, choisissez ou écrivez votre réponse, puis évaluez-la. Vos évaluations décident du retour de chaque carte."
+      },
+      "spaced-repetition": {
+        "badge": "Algorithme intelligent",
+        "title": "Moteur de répétition espacée",
+        "description": "Propulsé par FSRS, le planificateur open source utilisé par Anki. Il estime la probabilité que vous vous souveniez de chaque carte et vous la représente avant qu’elle ne passe sous {{percent}}."
+      },
+      "streak": {
+        "badge": "Série",
+        "title": "Protection de votre série",
+        "description": "Revu gèle votre série lorsqu’il n’y a rien d’utile à réviser, au lieu de vous pénaliser. Votre habitude reste intacte."
+      },
+      "writing-mode": {
+        "badge": "Mode écriture",
+        "title": "Prise en charge des caractères",
+        "description": "Maîtrisez les caractères en vous entraînant à l’ordre des traits sur notre zone de tracé interactive. Obtenez un retour immédiat sur votre précision."
+      },
+      "import-deck": {
+        "badge": "Import",
+        "title": "Import de paquets",
+        "description": "Importez depuis un fichier CSV ou Excel, associez les colonnes, créez ou fusionnez des paquets en un instant, avec une validation automatique des données avant la création des cartes."
+      },
+      "user-settings": {
+        "badge": "Personnalisation",
+        "title": "Réglages sur mesure",
+        "description": "Ajustez le délai de retournement automatique, la vitesse d’animation des caractères, le plafond de révisions quotidiennes, les thèmes et les avatars selon votre propre rythme."
+      }
+    }
+  },
+  "pricing": {
+    "titleStart": "Investissez dans votre",
+    "titleHighlight": "mémoire à long terme.",
+    "subtitle": "Apprenez et révisez gratuitement. Passez à Pro pour des nouveaux caractères, des imports et des sessions de cartes difficiles illimités.",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "save": "−{{percent}}",
+    "perMonth": "/ mois",
+    "perYear": "/ an",
+    "oneTime": "/ paiement unique",
+    "included": "Inclus :"
+  },
+  "decks": {
+    "titleStart": "Bibliothèque",
+    "titleHighlight": "de paquets.",
+    "subtitle": "Choisissez un paquet prêt à l’emploi et ajoutez-le à Revu en un clic. Les paquets officiels incluent l’audio, et les paquets de chinois le pinyin et l’ordre des traits.",
+    "searchPlaceholder": "Rechercher par nom ou par langue…",
+    "searchLabel": "Rechercher des paquets",
+    "filterLabel": "Filtrer par langue",
+    "all": "Tous",
+    "official": "Officiel",
+    "community": "Communauté",
+    "empty": "Aucun paquet ne correspond à votre recherche.",
+    "none": "Les paquets arrivent bientôt.",
+    "error": "Impossible de charger les paquets.",
+    "retry": "Réessayer",
+    "loading": "Chargement des paquets…",
+    "cardCount_one": "{{count, number}} carte",
+    "cardCount_other": "{{count, number}} cartes",
+    "freePlan": "Avec l’offre gratuite, vous pouvez ajouter jusqu’à {{count, number}} cartes par mois, tous paquets confondus. Pro est sans limite.",
+    "partial": "Offre gratuite : {{count, number}} cartes tout de suite, puis jusqu’à {{count, number}} de plus chaque mois.",
+    "proOnly": "Plus de {{count, number}} cartes : nécessite Pro.",
+    "import": "Ajouter à Revu",
+    "loadMore": "Afficher plus"
+  },
+  "cta": {
+    "titleStart": "Apprenez plus vite",
+    "titleHighlight": "sans vous épuiser",
+    "subtitle": "Choisissez un paquet ou créez le vôtre. La répétition espacée de Revu décide quoi réviser, et quand.",
+    "start": "Commencer gratuitement",
+    "noCard": "Aucune carte bancaire requise",
+    "freeForever": "Offre gratuite pour toujours"
+  },
+  "footer": {
+    "tagline": "Rappel actif et répétition espacée intelligents, conçus pour transformer des mots éphémères en souvenirs durables.",
+    "product": "Produit",
+    "resources": "Ressources",
+    "legal": "Mentions et assistance",
+    "links": {
+      "features": "Fonctionnalités",
+      "demo": "Démo interactive",
+      "pricing": "Tarifs",
+      "kanji": "Mode tracé des kanjis",
+      "how": "Comment ça marche",
+      "science": "La science de la répétition espacée",
+      "anki": "Import CSV et Excel",
+      "faq": "FAQ",
+      "terms": "Conditions d’utilisation",
+      "privacy": "Politique de confidentialité",
+      "cookies": "Paramètres des cookies",
+      "support": "Contacter l’assistance"
+    },
+    "copyright": "© {{year}} Revu App. Tous droits réservés."
+  },
+  "auth": {
+    "signupTitle": "Créez votre compte",
+    "loginTitle": "Bon retour parmi nous",
+    "signupSubtitle": "Inscrivez-vous pour importer des paquets et suivre votre mémorisation.",
+    "loginSubtitle": "Connectez-vous pour retrouver vos paquets et votre progression.",
+    "orEmail": "ou par e-mail",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.fr",
+    "password": "Mot de passe",
+    "submitSignup": "Commencer gratuitement",
+    "submitLogin": "Se connecter",
+    "checkInbox": "Consultez votre boîte de réception pour confirmer votre adresse e-mail.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "noAccount": "Vous n’avez pas de compte ?",
+    "switchToLogin": "Se connecter",
+    "switchToSignup": "S’inscrire",
+    "close": "Fermer la fenêtre"
+  },
+  "payment": {
+    "eyebrow": "Paiement",
+    "title": "Passer à Revu {{plan}}",
+    "subtitle": "Nouveaux caractères, imports et sessions de cartes difficiles illimités.",
+    "annualSave": "Annuel (−{{percent}})",
+    "monthly": "Mensuel",
+    "oneTimePayment": "Paiement unique",
+    "billedAnnual": "Facturé chaque année",
+    "billedMonthly": "Facturé chaque mois",
+    "perYearShort": "/ an",
+    "perMonthShort": "/ mois",
+    "redirecting": "Redirection vers le paiement sécurisé…",
+    "continue": "Continuer vers le paiement sécurisé",
+    "secure": "Paiement sécurisé par Stripe. Résiliable à tout moment.",
+    "close": "Fermer la fenêtre de paiement",
+    "secureOneTime": "Paiement unique, traité de façon sécurisée par Stripe."
+  }
+}

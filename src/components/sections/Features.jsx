@@ -3,9 +3,13 @@ import React from "react";
 import { useTheme } from "../../context/ThemeContext";
 import { featuresData } from "../data/featuresData";
 import Card from "../ui/Card";
+import { useTranslation } from "react-i18next";
+import { formatPercent } from "../../lib/format";
 
 export default function Features() {
   const theme = useTheme();
+  const { t, i18n } = useTranslation();
+  const lng = i18n.resolvedLanguage;
 
   return (
     <section
@@ -20,22 +24,31 @@ export default function Features() {
         <h2
           className={`text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] ${theme.textPrimary}`}
         >
-          Everything you need to make words{" "}
-          <span className={theme.textHighlight}>unforgettable.</span>
+          {t("features.titleStart")}{" "}
+          <span className={theme.textHighlight}>{t("features.titleHighlight")}</span>
         </h2>
 
         <p
           className={`mt-6 text-lg sm:text-xl leading-relaxed font-normal ${theme.textSecondary}`}
         >
-          Designed around cognitive science principles to turn transient
-          vocabulary into permanent memory.
+          {t("features.subtitle")}
         </p>
       </div>
 
       {/* Asymmetric Bento Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {featuresData.map((feature) => (
-          <Card key={feature.id} feature={feature} />
+          <Card
+            key={feature.id}
+            feature={{
+              ...feature,
+              badge: t(`features.items.${feature.id}.badge`),
+              title: t(`features.items.${feature.id}.title`),
+              description: t(`features.items.${feature.id}.description`, {
+                percent: formatPercent(0.9, lng),
+              }),
+            }}
+          />
         ))}
       </div>
     </section>
