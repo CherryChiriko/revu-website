@@ -14,7 +14,7 @@ import { FREE_IMPORT_LIMIT } from "../data/pricesData";
 // Importing happens in the app: it asks the user to sign in if needed, shows the free plan
 // limit for their account, then adds the deck.
 const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
-const PAGE = 30;
+const PAGE_SIZE = 6; // two full rows on desktop
 
 // strip characters that have meaning in PostgREST filter syntax
 const cleanQuery = (q) => q.trim().replace(/[,()%*\\]/g, "");
@@ -27,42 +27,71 @@ export default function DeckMarketplace() {
   const [languages, setLanguages] = useState([]);
   const [language, setLanguage] = useState(null); // null = all
   const [query, setQuery] = useState("");
-  const [hasMore, setHasMore] = useState(false);
+  const [page, setPage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
+  const listRef = useRef(null);
+  const pageClicked = useRef(false);
   const request = useRef(0); // ignore answers that arrive after a newer search
 
-  const load = async (offset = 0) => {
+  const load = async () => {
     const id = ++request.current;
     const q = cleanQuery(query);
     let req = supabase
       .from("decks")
-      .select("id, name, description, language, cards_count, is_official")
+      .select("id, name, description, language, cards_count, is_official", {
+        count: "exact",
+      })
       .eq("is_public", true)
       .order("is_official", { ascending: false })
       .order("name")
-      .range(offset, offset + PAGE); // one extra row tells us if there's another page
+      .order("id") // names repeat across users; keeps pages from overlapping
+      .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
     if (language) req = req.eq("language", language);
     if (q) req = req.or(`name.ilike.%${q}%,language.ilike.%${q}%`);
 
-    const { data, error } = await req;
+    const { data, error, count } = await req;
     if (id !== request.current) return;
+    // Decks were removed since the last count and this page no longer exists
+    if (error?.code === "PGRST103" && page > 0) return setPage(0);
     if (error) return setStatus("error");
 
-    const rows = data.slice(0, PAGE);
-    setHasMore(data.length > PAGE);
-    setDecks((prev) => (offset ? [...prev, ...rows] : rows));
-    // Languages found so far, so the filter doesn't shrink when it is used
-    setLanguages((prev) =>
-      [...new Set([...prev, ...rows.map((d) => d.language)])]
-        .filter(Boolean)
-        .sort(),
-    );
+    setDecks(data);
+    setPageCount(Math.max(1, Math.ceil(count / PAGE_SIZE)));
     setStatus("ready");
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => load(), query ? 250 : 0);
+    const timer = setTimeout(load, query ? 250 : 0);
     return () => clearTimeout(timer);
-  }, [query, language]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query, language, page]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // All languages, not just those on the current page. If this fails the filter stays hidden.
+  useEffect(() => {
+    supabase
+      .from("decks")
+      .select("language")
+      .eq("is_public", true)
+      .then(({ data }) =>
+        setLanguages(
+          [...new Set((data ?? []).map((d) => d.language))]
+            .filter(Boolean)
+            .sort(),
+        ),
+      );
+  }, []);
+
+  const goToPage = (next) => {
+    pageClicked.current = true;
+    setPage(next);
+  };
+
+  // Scroll once the new page is in place: its height can differ from the old one's.
+  // Instant, because swapping the list interrupts a smooth scroll partway.
+  useEffect(() => {
+    if (!pageClicked.current) return;
+    pageClicked.current = false;
+    listRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [decks]);
 
   const isFiltered = Boolean(query || language);
 
@@ -92,7 +121,10 @@ export default function DeckMarketplace() {
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setPage(0);
+          }}
           placeholder={t("decks.searchPlaceholder")}
           aria-label={t("decks.searchLabel")}
           className={`w-full max-w-md px-4 py-3 rounded-full border text-sm bg-transparent focus:outline-none focus:border-indigo-500 ${theme.surfaceBorder} ${theme.textPrimary}`}
@@ -108,7 +140,10 @@ export default function DeckMarketplace() {
                 key={lang ?? "all"}
                 type="button"
                 aria-pressed={language === lang}
-                onClick={() => setLanguage(lang)}
+                onClick={() => {
+                  setLanguage(lang);
+                  setPage(0);
+                }}
                 className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
                   language === lang
                     ? "bg-indigo-600 border-indigo-600 text-white"
@@ -131,7 +166,7 @@ export default function DeckMarketplace() {
         </p>
       </div>
 
-      <div className="relative" aria-live="polite">
+      <div ref={listRef} className="relative scroll-mt-24" aria-live="polite">
         {status === "error" && (
           <div className={`text-center text-sm ${theme.textSecondary}`}>
             <p>{t("decks.error")}</p>
@@ -234,14 +269,31 @@ export default function DeckMarketplace() {
           </ul>
         )}
 
-        {status === "ready" && hasMore && (
-          <button
-            type="button"
-            onClick={() => load(decks.length)}
-            className={`mt-10 mx-auto block px-6 py-3 rounded-full text-sm font-semibold border ${theme.surfaceBorder} ${theme.textPrimary}`}
+        {status === "ready" && pageCount > 1 && (
+          <nav
+            aria-label={t("decks.pagination")}
+            className={`mt-10 flex items-center justify-center gap-4 text-sm font-semibold ${theme.textPrimary}`}
           >
-            {t("decks.loadMore")}
-          </button>
+            <button
+              type="button"
+              disabled={page === 0}
+              onClick={() => goToPage(page - 1)}
+              className={`px-5 py-3 rounded-full border disabled:opacity-40 ${theme.surfaceBorder}`}
+            >
+              {t("decks.previous")}
+            </button>
+            <span className="tabular-nums">
+              {t("decks.pageOf", { page: page + 1, total: pageCount })}
+            </span>
+            <button
+              type="button"
+              disabled={page >= pageCount - 1}
+              onClick={() => goToPage(page + 1)}
+              className={`px-5 py-3 rounded-full border disabled:opacity-40 ${theme.surfaceBorder}`}
+            >
+              {t("decks.next")}
+            </button>
+          </nav>
         )}
       </div>
     </section>

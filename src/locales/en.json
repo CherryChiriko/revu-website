@@ -173,7 +173,10 @@
     "partial": "Free plan: {{count, number}} cards now, then up to {{count, number}} more each month.",
     "proOnly": "More than {{count, number}} cards: needs Pro.",
     "import": "Add to Revu",
-    "loadMore": "Load more"
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page, number}} of {{total, number}}",
+    "pagination": "Deck pages"
   },
   "cta": {
     "titleStart": "Learn faster",

@@ -12,7 +12,8 @@
 // (deleting its cards would delete their progress).
 //
 // Folder layout: decks/<Name>/<Name>.csv plus decks/<Name>/audio/*.mp3
-//   English_*: Word, Part of speech, Definition, Example, Audio, Tags  -> standard deck (cards_a)
+//   English_A1-B2: Word, Part of speech, French, Audio, Tags -> standard deck (cards_a), back = French
+//   English_C1: Word, Part of speech, Definition, Example, Audio, Tags -> standard deck (cards_a)
 //   HSK*:      Simplified, Traditional, Pinyin, Part of speech, Meaning, Audio, Tags -> character deck (cards_c)
 import fs from "node:fs";
 import path from "node:path";
@@ -39,10 +40,10 @@ const DECKS_DIR = path.resolve("decks");
 const BUCKET = "card-audio";
 
 const DECK_INFO = {
-  English_A1: { language: "English", description: "Essential English vocabulary for beginners (CEFR A1)." },
-  English_A2: { language: "English", description: "Everyday English vocabulary, elementary level (CEFR A2)." },
-  English_B1: { language: "English", description: "Intermediate English vocabulary (CEFR B1)." },
-  English_B2: { language: "English", description: "Upper-intermediate English vocabulary (CEFR B2)." },
+  English_A1: { language: "English", description: "Essential English vocabulary for beginners, with French translations (CEFR A1)." },
+  English_A2: { language: "English", description: "Everyday English vocabulary, elementary level, with French translations (CEFR A2)." },
+  English_B1: { language: "English", description: "Intermediate English vocabulary, with French translations (CEFR B1)." },
+  English_B2: { language: "English", description: "Upper-intermediate English vocabulary, with French translations (CEFR B2)." },
   English_C1: { language: "English", description: "Advanced English vocabulary (CEFR C1)." },
   HSK1: { language: "Chinese", description: "All HSK 1 words with pinyin, meanings and audio." },
   HSK2: { language: "Chinese", description: "All HSK 2 words with pinyin, meanings and audio." },
@@ -88,6 +89,7 @@ function toCard(row, isChar) {
       strokeColors: tones?.map((tone) => TONE_COLORS[tone]) ?? null,
     };
   }
+  if (row.French) return { front: row.Word, back: row.French };
   const pos = row["Part of speech"];
   const def = row.Definition;
   const back = def ? (pos ? `(${pos}) ${def}` : def) : pos || null;

@@ -173,7 +173,10 @@
     "partial": "Offre gratuite : {{count, number}} cartes tout de suite, puis jusqu’à {{count, number}} de plus chaque mois.",
     "proOnly": "Plus de {{count, number}} cartes : nécessite Pro.",
     "import": "Ajouter à Revu",
-    "loadMore": "Afficher plus"
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {{page, number}} sur {{total, number}}",
+    "pagination": "Pages de paquets"
   },
   "cta": {
     "titleStart": "Apprenez plus vite",
