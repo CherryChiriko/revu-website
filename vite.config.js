@@ -38,6 +38,8 @@ export default defineConfig({
   },
   plugins: [react(), appI18nShim(), loadScreen()],
   resolve: {
+    // app files use the website's copies, so the app needs no npm install (Netlify)
+    dedupe: ["ts-fsrs", "react", "react-dom", "react-i18next", "i18next"],
     alias: [
       // revu-app's client reads process.env (CRA); swap in our import.meta.env one, which also avoids two clients
       { find: /^.*\/supabaseClient(\.js)?$/, replacement: path.resolve(__dirname, "src/lib/supabase.js") },
