@@ -101,7 +101,8 @@
         "title": "Espacement optimal des révisions",
         "description": "Les cartes reviennent juste avant que vous ne risquiez de les oublier. Chaque révision réussie allonge l’intervalle suivant."
       }
-    }
+    },
+    "learnMore": "Voir comment fonctionne l’algorithme"
   },
   "features": {
     "titleStart": "Tout ce qu’il vous faut pour rendre les mots",
@@ -241,5 +242,99 @@
     "secure": "Paiement sécurisé par Stripe. Résiliable à tout moment.",
     "close": "Fermer la fenêtre de paiement",
     "secureOneTime": "Paiement unique, traité de façon sécurisée par Stripe."
+  },
+  "algorithm": {
+    "metaTitle": "Comment fonctionne l’algorithme de Revu — Revu",
+    "titleStart": "Comment Revu décide",
+    "titleHighlight": "quand vous révisez.",
+    "lead": "Dans Revu, chaque carte a son propre calendrier. Un algorithme open source appelé FSRS, également disponible dans Anki, estime à quel point vous vous souvenez de chaque carte et vous la représente quand votre probabilité de vous en souvenir est descendue à environ {{percent}}.",
+    "numbers": {
+      "title": "Trois nombres pour chaque carte",
+      "intro": "Un souvenir s’efface vite au début, puis plus lentement. Chaque fois que vous le retrouvez, il s’efface moins vite qu’avant. FSRS suit cette évolution pour chaque carte à l’aide de trois nombres.",
+      "recall": {
+        "name": "Probabilité de rappel",
+        "description": "La probabilité que vous vous souveniez de la carte en ce moment. Elle est de 100 % juste après une révision et baisse un peu chaque jour."
+      },
+      "stability": {
+        "name": "Stabilité",
+        "description": "La durée du souvenir : le nombre de jours avant que votre probabilité de rappel ne descende à 90 %. Les révisions réussies la font augmenter."
+      },
+      "difficulty": {
+        "name": "Difficulté",
+        "description": "À quel point cette carte est difficile pour vous, de 1 à 10. Plus elle est difficile, plus ses révisions s’espacent lentement."
+      }
+    },
+    "demo": {
+      "title": "Essayez avec une carte",
+      "intro": "Évaluez la carte comme si vous l’étudiiez. Sous chaque bouton figure le délai avant de la revoir. Cette démo utilise le même code de planification que l’application.",
+      "next": "Elle revient dans {{time}}. Vous en êtes-vous bien souvenu à ce moment-là ?",
+      "newCard": "Cette carte est toute nouvelle. Comment ça s’est passé ?",
+      "undo": "Annuler",
+      "reset": "Recommencer avec une nouvelle carte",
+      "full": "Cela suffit pour cette démo.",
+      "chartTitle": "Probabilité de vous souvenir de cette carte",
+      "chartNote": "Chaque point est une révision, faite le jour prévu. La ligne en pointillés est l’objectif de {{percent}}. L’axe du temps est resserré vers la droite pour que les premières révisions restent visibles.",
+      "chartLabel": "Courbe de la probabilité de se souvenir de la carte au fil du temps. Elle baisse après chaque révision et remonte à 100 % à la suivante. Le tableau ci-dessous détaille chaque révision.",
+      "tooltip": "après {{time}}",
+      "columns": {
+        "review": "Révision",
+        "rating": "Votre évaluation",
+        "difficulty": "Difficulté",
+        "gap": "Délai suivant"
+      }
+    },
+    "ratings": {
+      "title": "Ce que change votre évaluation",
+      "intro": "Votre évaluation est la seule information que vous donnez à l’algorithme : plus elle est honnête, meilleur est votre calendrier.",
+      "again": {
+        "name": "À revoir",
+        "description": "Vous avez oublié. La stabilité de la carte baisse, sa difficulté augmente et elle revient beaucoup plus tôt. Elle ne repart pas de zéro."
+      },
+      "hard": {
+        "name": "Difficile",
+        "description": "Vous vous en êtes souvenu, mais avec peine. Le délai augmente quand même, mais moins, et la difficulté monte. Si vous aviez oublié la réponse, choisissez plutôt À revoir."
+      },
+      "good": {
+        "name": "Bien",
+        "description": "Vous vous en êtes souvenu avec un effort normal. Le délai augmente et la difficulté reste à peu près la même. Ce devrait être votre réponse habituelle."
+      },
+      "easy": {
+        "name": "Facile",
+        "description": "Vous le saviez instantanément. C’est là que le délai augmente le plus, et la difficulté baisse."
+      }
+    },
+    "details": {
+      "title": "Bon à savoir",
+      "timing": {
+        "name": "Réviser en retard n’est pas grave",
+        "description": "FSRS tient compte du temps réellement écoulé, pas de la date prévue. Si vous vous souvenez encore d’une carte après une pause plus longue, le délai suivant augmente encore plus."
+      },
+      "spread": {
+        "name": "Les dates varient un peu",
+        "description": "Revu décale légèrement les longs délais au hasard, pour que les cartes apprises ensemble ne reviennent pas toutes le même jour."
+      },
+      "known": {
+        "name": "Les mots que vous connaissez déjà",
+        "description": "Marquez une nouvelle carte « Je connais déjà » et Revu saute les premières révisions. Il vérifie une fois, 3 à 5 semaines plus tard, puis la planifie normalement."
+      },
+      "weak": {
+        "name": "Cartes difficiles",
+        "description": "Les cartes dont la difficulté atteint 7 ou plus peuvent apparaître dans les sessions de cartes difficiles, les plus dures d’abord. Vos évaluations y comptent comme pour toute autre révision."
+      },
+      "mastery": {
+        "name": "Solides et maîtrisées",
+        "description": "Une carte est solide dès que son délai atteint 21 jours. Elle est maîtrisée à 90 jours, après au moins 4 révisions."
+      },
+      "defaults": {
+        "name": "Les mêmes réglages pour tous",
+        "description": "Revu utilise les réglages standard de FSRS, ajustés sur un grand nombre de révisions réelles. Ils ne sont pas adaptés à vous personnellement, mais le calendrier de chaque carte ne dépend que de vos propres révisions."
+      }
+    },
+    "formula": {
+      "title": "La formule",
+      "intro": "C’est la courbe du graphique ci-dessus. Elle donne votre probabilité de rappel à tout moment.",
+      "legend": "R est la probabilité de rappel, t le nombre de jours depuis votre dernière révision et S la stabilité de la carte. Quand t est égal à S, R vaut 90 %.",
+      "source": "Voir le code open source sur GitHub"
+    }
   }
 }

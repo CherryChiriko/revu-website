@@ -16,6 +16,14 @@ const appI18nShim = () => ({
 });
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        algorithm: path.resolve(__dirname, "algorithm/index.html"),
+      },
+    },
+  },
   plugins: [react(), appI18nShim()],
   resolve: {
     alias: [

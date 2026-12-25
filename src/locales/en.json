@@ -101,7 +101,8 @@
         "title": "Optimal Review Spacing",
         "description": "Cards come back just before you're likely to forget them. Each successful review makes the next gap longer."
       }
-    }
+    },
+    "learnMore": "See how the algorithm works"
   },
   "features": {
     "titleStart": "Everything you need to make words",
@@ -241,5 +242,99 @@
     "secure": "Payment handled securely by Stripe. Cancel anytime.",
     "close": "Close payment modal",
     "secureOneTime": "One-time payment, handled securely by Stripe."
+  },
+  "algorithm": {
+    "metaTitle": "How Revu's algorithm works — Revu",
+    "titleStart": "How Revu decides",
+    "titleHighlight": "when you review.",
+    "lead": "Every card in Revu has its own schedule. An open-source algorithm called FSRS, also available in Anki, estimates how well you remember each card and brings it back when your chance of recalling it has dropped to about {{percent}}.",
+    "numbers": {
+      "title": "Three numbers for every card",
+      "intro": "Memories fade quickly at first, then more slowly. Each time you recall something, it fades more slowly than before. FSRS follows this for each card with three numbers.",
+      "recall": {
+        "name": "Chance of recall",
+        "description": "How likely you are to remember the card right now. It starts at 100% just after a review and falls a little every day."
+      },
+      "stability": {
+        "name": "Stability",
+        "description": "How long the memory lasts: the number of days until your chance of recall falls to 90%. Successful reviews make it grow."
+      },
+      "difficulty": {
+        "name": "Difficulty",
+        "description": "How hard this card is for you, from 1 to 10. The harder the card, the more slowly its reviews spread out."
+      }
+    },
+    "demo": {
+      "title": "Try it on one card",
+      "intro": "Rate the card as if you were studying it. Under each button is the wait before you'd see it again. This runs the same scheduling code as the app.",
+      "next": "Comes back in {{time}}. How well did you remember it then?",
+      "newCard": "This card is brand new. How did it go?",
+      "undo": "Undo",
+      "reset": "Start with a new card",
+      "full": "That's enough reviews for this demo.",
+      "chartTitle": "Chance of recalling this card",
+      "chartNote": "Each dot is a review, done on the day the card came due. The dashed line is the {{percent}} target. The time axis is compressed towards the right so the first reviews stay visible.",
+      "chartLabel": "Line chart of the chance of recalling the card over time. It falls after each review and returns to 100% at the next one. The table below lists each review.",
+      "tooltip": "after {{time}}",
+      "columns": {
+        "review": "Review",
+        "rating": "Your rating",
+        "difficulty": "Difficulty",
+        "gap": "Next wait"
+      }
+    },
+    "ratings": {
+      "title": "What your rating changes",
+      "intro": "Your rating is the only thing you tell the algorithm, so an honest one gives you a better schedule.",
+      "again": {
+        "name": "Again",
+        "description": "You forgot. The card's stability drops, its difficulty goes up, and it comes back much sooner. It doesn't start over from zero."
+      },
+      "hard": {
+        "name": "Hard",
+        "description": "You remembered, but it was a struggle. The wait still grows, only by less, and the difficulty goes up. If you forgot the answer, choose Again instead."
+      },
+      "good": {
+        "name": "Good",
+        "description": "You remembered with normal effort. The wait grows and the difficulty stays about the same. This should be your usual answer."
+      },
+      "easy": {
+        "name": "Easy",
+        "description": "You knew it instantly. The wait grows the most and the difficulty goes down."
+      }
+    },
+    "details": {
+      "title": "Good to know",
+      "timing": {
+        "name": "Reviewing late is fine",
+        "description": "FSRS uses the time that really passed, not the planned date. If you still remember a card after a longer break, its next wait grows even more."
+      },
+      "spread": {
+        "name": "Dates vary a little",
+        "description": "Revu shifts longer waits slightly at random, so cards you learned together don't all come back on the same day."
+      },
+      "known": {
+        "name": "Words you already know",
+        "description": "Mark a new card “I know this” and Revu skips the early reviews. It checks on you once, 3 to 5 weeks later, then schedules it normally."
+      },
+      "weak": {
+        "name": "Weak Cards",
+        "description": "Cards that reach a difficulty of 7 or more can appear in Weak Cards sessions, hardest first. Your ratings there count like any other review."
+      },
+      "mastery": {
+        "name": "Solid and Mastered",
+        "description": "A card is Solid once its wait reaches 21 days. It's Mastered at 90 days, after at least 4 reviews."
+      },
+      "defaults": {
+        "name": "Same settings for everyone",
+        "description": "Revu uses the standard FSRS settings, which were fitted to a large set of real reviews. They aren't tuned to you personally, but each card's schedule depends only on your own reviews."
+      }
+    },
+    "formula": {
+      "title": "The formula",
+      "intro": "This is the curve in the chart above. It gives your chance of recall at any moment.",
+      "legend": "R is the chance of recall, t is the number of days since your last review, and S is the card's stability. When t equals S, R is 90%.",
+      "source": "See the open-source code on GitHub"
+    }
   }
 }

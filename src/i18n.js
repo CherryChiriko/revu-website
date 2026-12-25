@@ -38,7 +38,9 @@ i18n
 const syncHtmlLang = (lng) => {
   document.documentElement.lang = lng;
   document.documentElement.dir = i18n.dir(lng);
-  document.title = i18n.t("meta.title");
+  document.title = i18n.t(
+    document.documentElement.dataset.titleKey || "meta.title",
+  );
 };
 syncHtmlLang(i18n.resolvedLanguage || "en");
 i18n.on("languageChanged", (lng) => syncHtmlLang(i18n.resolvedLanguage || lng));

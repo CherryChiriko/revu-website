@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import Navbar from "./components/layout/Navbar";
 import Background from "./context/Background";
 import Hero from "./components/sections/Hero";
@@ -15,6 +15,14 @@ import ScrollToTop from "./components/ui/ScrollToTop";
 // authmodal - to do, pricemodal - to do
 // pricing - ok for now (copywrite when we have those premium features)
 export default function App() {
+  // Links from other pages (/#pricing) load before the sections exist, so scroll once they do.
+  // Instant, not smooth: the browser then holds our place when the deck list loads above.
+  useEffect(() => {
+    document
+      .getElementById(window.location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <div className="min-h-screen">
       <Background>

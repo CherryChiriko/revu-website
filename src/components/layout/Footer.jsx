@@ -8,6 +8,7 @@ import {
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { useTranslation } from "react-i18next";
+import { ALGORITHM_PATH, homeHref } from "../../lib/links";
 
 
 export default function Footer() {
@@ -55,7 +56,7 @@ export default function Footer() {
               ].map((item) => (
                 <li key={item.key}>
                   <a
-                    href={item.href}
+                    href={homeHref(item.href)}
                     className={`${t.textHover} transition-colors`}
                   >
                     {tr(`footer.links.${item.key}`)}
@@ -75,13 +76,13 @@ export default function Footer() {
             <ul className="space-y-2 text-xs font-medium">
               {[
                 { key: "how", href: "#how" },
-                { key: "science", href: "#how" },
+                { key: "science", href: ALGORITHM_PATH },
                 { key: "anki", href: "#features" },
                 { key: "faq", href: "#faq" },
               ].map((item) => (
                 <li key={item.key}>
                   <a
-                    href={item.href}
+                    href={homeHref(item.href)}
                     className={`${t.textHover} transition-colors`}
                   >
                     {tr(`footer.links.${item.key}`)}
@@ -107,7 +108,7 @@ export default function Footer() {
               ].map((item) => (
                 <li key={item.key}>
                   <a
-                    href={item.href}
+                    href={homeHref(item.href)}
                     className={`${t.textHover} transition-colors`}
                   >
                     {tr(`footer.links.${item.key}`)}

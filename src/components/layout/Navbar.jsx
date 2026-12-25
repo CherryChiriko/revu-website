@@ -9,6 +9,7 @@ import Button from "../ui/Button";
 import NavLink from "../ui/NavLink";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
+import { homeHref } from "../../lib/links";
 
 
 const NAV_LINKS = [
@@ -38,7 +39,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-[1320px] items-center justify-between px-6 md:px-12 h-[72px]">
         {/* Brand Logo */}
-        <a href="#" className="flex items-center gap-3 group">
+        <a href={homeHref("#")} className="flex items-center gap-3 group">
           <img
             src={RevuLogo}
             alt={tr("nav.logoAlt")}
@@ -49,7 +50,7 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-5 lg:gap-8 whitespace-nowrap">
           {NAV_LINKS.map((link) => (
-            <NavLink key={link.href} href={link.href}>
+            <NavLink key={link.href} href={homeHref(link.href)}>
               {tr(link.key)}
             </NavLink>
           ))}
@@ -117,7 +118,7 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={homeHref(link.href)}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`transition-colors py-1 ${t.textSecondary} ${t.textHover}`}
               >

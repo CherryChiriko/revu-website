@@ -8,6 +8,8 @@ import {
 import { useTheme } from "../../context/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { formatPercent } from "../../lib/format";
+import { ALGORITHM_PATH } from "../../lib/links";
+import Button from "../ui/Button";
 
 export default function SRSExplanation() {
   const { theme } = useTheme();
@@ -82,6 +84,12 @@ export default function SRSExplanation() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="relative z-10 mt-12 text-center">
+        <Button href={ALGORITHM_PATH} variant="secondary">
+          {t("srs.learnMore")}
+        </Button>
       </div>
     </section>
   );

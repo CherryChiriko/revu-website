@@ -1,11 +1,18 @@
 // src/context/ThemeContext.jsx
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { themes } from "../config/themes";
 
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(
+    () => localStorage.getItem("revu.theme") !== "light",
+  );
+
+  // Remembered so the choice carries over between pages.
+  useEffect(() => {
+    localStorage.setItem("revu.theme", isDark ? "dark" : "light");
+  }, [isDark]);
 
   const toggleTheme = () => setIsDark((prev) => !prev);
   const currentTheme = isDark ? themes.dark : themes.light;
