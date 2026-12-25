@@ -15,6 +15,9 @@
 //   English_A1-B2: Word, Part of speech, French, Audio, Tags -> standard deck (cards_a), back = French
 //   English_C1: Word, Part of speech, Definition, Example, Audio, Tags -> standard deck (cards_a)
 //   HSK*:      Simplified, Traditional, Pinyin, Part of speech, Meaning, Audio, Tags -> character deck (cards_c)
+//   HSK*_Pinyin: Word, Pinyin, Audio (in the HSK* folder), Tags -> standard deck (cards_a), back = pinyin
+//   JLPT_*:    Word, Reading, Part of speech, Meaning, Tags -> character deck (cards_c)
+//   Hiragana, Katakana: Kana, Romaji, Tags -> character deck (cards_c), kept in order
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -49,6 +52,15 @@ const DECK_INFO = {
   HSK2: { language: "Chinese", description: "All HSK 2 words with pinyin, meanings and audio." },
   HSK3: { language: "Chinese", description: "All HSK 3 words with pinyin, meanings and audio." },
   HSK4: { language: "Chinese", description: "All HSK 4 words with pinyin, meanings and audio." },
+  HSK1_Pinyin: { language: "Chinese", description: "Read all HSK 1 words: see the characters, type the pinyin with tone marks or numbers." },
+  HSK2_Pinyin: { language: "Chinese", description: "Read all HSK 2 words: see the characters, type the pinyin with tone marks or numbers." },
+  HSK3_Pinyin: { language: "Chinese", description: "Read all HSK 3 words: see the characters, type the pinyin with tone marks or numbers." },
+  HSK4_Pinyin: { language: "Chinese", description: "Read all HSK 4 words: see the characters, type the pinyin with tone marks or numbers." },
+  JLPT_N5: { language: "Japanese", description: "Essential Japanese vocabulary for JLPT N5, with readings and meanings." },
+  JLPT_N4: { language: "Japanese", description: "Elementary Japanese vocabulary for JLPT N4, with readings and meanings." },
+  JLPT_N3: { language: "Japanese", description: "Intermediate Japanese vocabulary for JLPT N3, with readings and meanings." },
+  Hiragana: { language: "Japanese", description: "All hiragana, from あ to ぴょ, with their romaji." },
+  Katakana: { language: "Japanese", description: "All katakana, from ア to ピョ, with their romaji." },
 };
 
 // Minimal RFC 4180 CSV parser (quoted fields, escaped quotes, newlines in quotes).
@@ -77,7 +89,20 @@ function parseCsv(text) {
   return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
 }
 
+const isCharacterRow = (row) => "Simplified" in row || "Reading" in row || "Kana" in row;
+
 function toCard(row, isChar) {
+  if (row.Kana) return { front: row.Kana, reading: null, back: row.Romaji };
+  if (row.Reading) {
+    return {
+      front: row.Word,
+      // Repeating a word written in kana would show the answer
+      reading: row.Reading === row.Word ? null : row.Reading,
+      back: row.Meaning,
+      part_of_speech: row["Part of speech"] || null,
+    };
+  }
+  if (row.Pinyin && !isChar) return { front: row.Word, back: row.Pinyin };
   if (isChar) {
     const tones = row.Pinyin ? tonesOf(row.Pinyin) : null;
     return {
@@ -170,8 +195,9 @@ async function seedDeck(name) {
   const dir = path.join(DECKS_DIR, name);
   const csv = fs.readdirSync(dir).find((f) => f.toLowerCase().endsWith(".csv"));
   if (!csv) return console.warn(`- ${name}: no CSV, skipped`);
-  const rows = shuffled(parseCsv(fs.readFileSync(path.join(dir, csv), "utf8")), name);
-  const isChar = "Simplified" in rows[0];
+  const parsed = parseCsv(fs.readFileSync(path.join(dir, csv), "utf8"));
+  const rows = "Kana" in parsed[0] ? parsed : shuffled(parsed, name); // あ い う え お stay together
+  const isChar = isCharacterRow(rows[0]);
   const info = DECK_INFO[name] ?? { language: isChar ? "Chinese" : "English", description: null };
   const deckName = name.replace(/_/g, " ");
   // Names are unique per account, so a replacement is built under this name first
