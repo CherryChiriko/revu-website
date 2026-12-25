@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import fs from "fs";
 
 // revu-app's src/i18n.js would re-init the shared i18next instance and replace the website's
 // strings, so any app file importing it gets src/lib/appI18nShim.js instead.
@@ -15,6 +16,16 @@ const appI18nShim = () => ({
   },
 });
 
+// One load screen for every page: src/loader.html goes inside each page's #root.
+const loadScreen = () => ({
+  name: "load-screen",
+  transformIndexHtml: (html) =>
+    html.replace(
+      '<div id="root"></div>',
+      () => `<div id="root">${fs.readFileSync(path.resolve(__dirname, "src/loader.html"), "utf8")}</div>`,
+    ),
+});
+
 export default defineConfig({
   build: {
     rollupOptions: {
@@ -24,7 +35,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [react(), appI18nShim()],
+  plugins: [react(), appI18nShim(), loadScreen()],
   resolve: {
     alias: [
       // revu-app's client reads process.env (CRA); swap in our import.meta.env one, which also avoids two clients

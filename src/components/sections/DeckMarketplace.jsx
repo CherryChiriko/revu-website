@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { FREE_IMPORT_LIMIT } from "../data/pricesData";
 
 // Importing happens in the app: it asks the user to sign in if needed, shows the free plan
-// limit for their account, then adds the deck.
+// limit for their account, and lets them pick the cards to add.
 const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
 const PAGE_SIZE = 6; // two full rows on desktop
 
@@ -244,12 +244,7 @@ export default function DeckMarketplace() {
                       <p
                         className={`mt-1 text-xs leading-relaxed ${theme.textSecondary}`}
                       >
-                        {t(
-                          deck.is_official ? "decks.partial" : "decks.proOnly",
-                          {
-                            count: FREE_IMPORT_LIMIT,
-                          },
-                        )}
+                        {t("decks.partial", { count: FREE_IMPORT_LIMIT })}
                       </p>
                     )}
                     <a

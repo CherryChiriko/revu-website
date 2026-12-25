@@ -156,7 +156,7 @@
   "decks": {
     "titleStart": "Bibliothèque",
     "titleHighlight": "de paquets.",
-    "subtitle": "Choisissez un paquet prêt à l’emploi et ajoutez-le à Revu en un clic. Les paquets officiels incluent l’audio, et les paquets de chinois le pinyin et l’ordre des traits.",
+    "subtitle": "Choisissez un paquet prêt à l’emploi, sélectionnez vos cartes et ajoutez-les à Revu. Les paquets officiels incluent l’audio, et les paquets de chinois le pinyin et l’ordre des traits.",
     "searchPlaceholder": "Rechercher par nom ou par langue…",
     "searchLabel": "Rechercher des paquets",
     "filterLabel": "Filtrer par langue",
@@ -171,8 +171,7 @@
     "cardCount_one": "{{count, number}} carte",
     "cardCount_other": "{{count, number}} cartes",
     "freePlan": "Avec l’offre gratuite, vous pouvez ajouter jusqu’à {{count, number}} cartes par mois, tous paquets confondus. Pro est sans limite.",
-    "partial": "Offre gratuite : {{count, number}} cartes tout de suite, puis jusqu’à {{count, number}} de plus chaque mois.",
-    "proOnly": "Plus de {{count, number}} cartes : nécessite Pro.",
+    "partial": "Offre gratuite : choisissez jusqu’à {{count, number}} cartes tout de suite, puis jusqu’à {{count, number}} de plus chaque mois.",
     "import": "Ajouter à Revu",
     "previous": "Précédent",
     "next": "Suivant",

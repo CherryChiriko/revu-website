@@ -156,7 +156,7 @@
   "decks": {
     "titleStart": "Deck",
     "titleHighlight": "Marketplace.",
-    "subtitle": "Pick a ready-made deck and add it to Revu in one click. Official decks come with audio, and Chinese decks include pinyin and stroke order.",
+    "subtitle": "Pick a ready-made deck, choose your cards and add them to Revu. Official decks come with audio, and Chinese decks include pinyin and stroke order.",
     "searchPlaceholder": "Search by name or language…",
     "searchLabel": "Search decks",
     "filterLabel": "Filter by language",
@@ -171,8 +171,7 @@
     "cardCount_one": "{{count, number}} card",
     "cardCount_other": "{{count, number}} cards",
     "freePlan": "On the Free plan you can add up to {{count, number}} cards a month across all decks. Pro has no limit.",
-    "partial": "Free plan: {{count, number}} cards now, then up to {{count, number}} more each month.",
-    "proOnly": "More than {{count, number}} cards: needs Pro.",
+    "partial": "Free plan: choose up to {{count, number}} cards now, then up to {{count, number}} more each month.",
     "import": "Add to Revu",
     "previous": "Previous",
     "next": "Next",
