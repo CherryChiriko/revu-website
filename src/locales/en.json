@@ -202,7 +202,7 @@
       "faq": "FAQ",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
-      "cookies": "Cookie Settings",
+      "cookies": "Cookies",
       "support": "Contact Support"
     },
     "copyright": "© {{year}} Revu App. All rights reserved."
@@ -218,6 +218,7 @@
     "password": "Password",
     "submitSignup": "Get Started Free",
     "submitLogin": "Log In",
+    "agreement": "By continuing, you confirm that you're at least 13 and agree to:",
     "checkInbox": "Check your inbox to confirm your email.",
     "haveAccount": "Already have an account?",
     "noAccount": "Don't have an account?",
@@ -334,6 +335,281 @@
       "intro": "This is the curve in the chart above. It gives your chance of recall at any moment.",
       "legend": "R is the chance of recall, t is the number of days since your last review, and S is the card's stability. When t equals S, R is 90%.",
       "source": "See the open-source code on GitHub"
+    }
+  },
+  "legal": {
+    "metaTitle": "Legal & support — Revu",
+    "title": "Legal & support",
+    "lead": "How to get help, what you agree to when you use Revu, and what happens to your data.",
+    "updated": "Last updated: {{date}}",
+    "onThisPage": "On this page",
+    "contact": {
+      "email": "Email us",
+      "emailHint": "For your account, payments, privacy requests or anything personal.",
+      "bugs": "Report a bug",
+      "bugsHint": "GitHub issues are public, so leave out your email address and payment details.",
+      "bugsLink": "Open an issue on GitHub"
+    },
+    "sections": {
+      "support": {
+        "title": "Contact support",
+        "intro": "Tell us what you were doing, what happened, and whether you use Revu on the web or on Android. A screenshot helps."
+      },
+      "faq": {
+        "title": "FAQ",
+        "items": [
+          {
+            "title": "Is Revu free?",
+            "text": [
+              "Yes. You can make as many decks and cards as you like and review them for free. The Free plan limits new character cards per day, Weak Cards sessions, and imports ({{importLimit, number}} cards a month). Pro removes those limits."
+            ]
+          },
+          {
+            "title": "How do I cancel Pro?",
+            "text": [
+              "If you paid on the web, open Settings in the app and manage your billing there. If you paid on Android, cancel in Google Play under Subscriptions. You keep Pro until the end of the period you paid for."
+            ]
+          },
+          {
+            "title": "What happens to my cards if I cancel?",
+            "text": [
+              "You keep your decks, cards and progress. Your account goes back to the Free plan and its limits."
+            ]
+          },
+          {
+            "title": "I paid, but I still see the Free plan.",
+            "text": [
+              "The update can take a moment, so reload the app first. On Android, open the plans list in Settings and choose Restore purchases. If that doesn't work, contact us."
+            ]
+          },
+          {
+            "title": "I forgot my password.",
+            "text": [
+              "Choose “Forgot password?” on the app's login screen and we'll email you a reset link."
+            ]
+          },
+          {
+            "title": "Can other people see my decks?",
+            "text": [
+              "Only if you publish a deck to the marketplace. Every other deck stays private."
+            ]
+          }
+        ]
+      },
+      "delete-account": {
+        "title": "Delete your account",
+        "intro": "In the app, open Settings, choose Manage account, then Delete account. It's deleted right away. If you can't get into the app, email us from the address on your Revu account: we'll delete it within 30 days and confirm by email.",
+        "items": [
+          {
+            "title": "If you pay for Pro",
+            "text": [
+              "Deleting your account ends a subscription you pay for on the web. It doesn't stop one you pay for through Google Play, so cancel that in Google Play first."
+            ]
+          },
+          {
+            "title": "What we delete",
+            "text": [
+              "Your profile, decks, cards, study history, and any photos and audio you uploaded. This can't be undone."
+            ]
+          },
+          {
+            "title": "What stays",
+            "text": [
+              "Copies that other learners made of decks you published, payment records we have to keep by law, and generated voice audio, which isn't linked to your account."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "title": "Terms of Service",
+        "intro": "Revu is run by {{operator}}, based in {{country}} (“we”, “us”). By using Revu, on the web or on Android, you agree to these terms.",
+        "items": [
+          {
+            "title": "Your account",
+            "text": [
+              "You must be at least 13 to use Revu. If you're 13 or older but your country requires you to be older to agree to terms like these, a parent or guardian must agree for you.",
+              "Use an email address you can access, and keep your password to yourself. You're responsible for what happens on your account."
+            ]
+          },
+          {
+            "title": "Your cards and decks",
+            "text": [
+              "What you create or import stays yours. You allow us to store, process and display it as needed to run Revu for you.",
+              "Only add content you have the right to use."
+            ]
+          },
+          {
+            "title": "The deck marketplace",
+            "text": [
+              "When you publish a deck, anyone can see it, and other users can copy it into their account and study it for free. You allow this by publishing. If you unpublish or delete the deck, copies already made stay with the people who made them.",
+              "Community decks come from other users, and we don't check them all. If a deck breaks these terms or uses your work without permission, contact us and we'll review it. We can remove decks."
+            ]
+          },
+          {
+            "title": "Plans and payment",
+            "text": [
+              "The price is shown before you pay. Pro renews automatically every month or year until you cancel. Lifetime is one payment that gives you Pro for as long as Revu is available.",
+              "Payments go through Stripe on the web and Google Play on Android. If we raise the price of Pro, we'll tell you before it applies to your next renewal."
+            ]
+          },
+          {
+            "title": "Cancelling and refunds",
+            "text": [
+              "You can cancel Pro at any time and keep it until the end of the period you paid for.",
+              "For a refund on a web purchase, contact us. We decide case by case. Google Play handles refunds for Android purchases under its own policy. Nothing here limits the refund or withdrawal rights your local law gives you."
+            ]
+          },
+          {
+            "title": "What isn't allowed",
+            "text": [
+              "Don't use Revu to:"
+            ],
+            "list": [
+              "break the law or infringe someone else's rights",
+              "publish hateful, sexual, deceptive or harmful content",
+              "get around plan limits, or resell access to Revu",
+              "attack, overload or scrape the service, or try to reach other people's data"
+            ]
+          },
+          {
+            "title": "Changes to Revu, and closing accounts",
+            "text": [
+              "We may change, add or remove features. If we decide to shut Revu down, we'll give you reasonable notice.",
+              "You can stop using Revu or delete your account at any time. We may suspend or close an account that seriously or repeatedly breaks these terms."
+            ]
+          },
+          {
+            "title": "What we can't promise",
+            "text": [
+              "Revu helps you study, but we can't guarantee an exam result, or that every card, translation or audio clip is correct. The service may sometimes be unavailable. Keep your own copy of anything you can't afford to lose.",
+              "As far as the law allows, we aren't liable for indirect losses, and our total liability is limited to what you paid us in the 12 months before the claim. This doesn't limit liability that can't legally be limited, or your rights as a consumer."
+            ]
+          },
+          {
+            "title": "Law",
+            "text": [
+              "These terms follow the law of {{country}}. If you're a consumer, you also keep the protections of the country you live in."
+            ]
+          },
+          {
+            "title": "Changes to these terms",
+            "text": [
+              "We may update these terms, and the date at the top of the page shows the latest version. If a change matters to you, we'll tell you by email or in the app before it takes effect."
+            ]
+          },
+          {
+            "title": "Open-source work we use",
+            "list": [
+              "FSRS scheduling: ts-fsrs, MIT License",
+              "Stroke animations: Hanzi Writer, MIT License",
+              "Kana stroke data: adapted from AnimCJK, Arphic Public License"
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "intro": "{{operator}}, based in {{country}}, is responsible for your data. We don't sell it, show ads, or use advertising or analytics trackers.",
+        "items": [
+          {
+            "title": "What we collect",
+            "list": [
+              "Account: your email address, username and password (stored only as a hash). If you sign in with Google, we get your name and email address from Google.",
+              "Study content: your decks, cards, tags, and any photos or audio you upload.",
+              "Study activity: your ratings, review dates, study time, streaks and XP.",
+              "Settings: your language, theme, goals and avatar. We also use your time zone to work out when your day starts.",
+              "Purchases: your plan, its status and renewal date, and customer and subscription IDs. We never see your full card number.",
+              "Technical data: our providers log details such as your IP address and browser when you connect.",
+              "Messages: what you send us when you ask for help."
+            ]
+          },
+          {
+            "title": "Why we use it",
+            "list": [
+              "To run your account, schedule your reviews, sync your devices and handle payments. We need this to provide the service you asked for.",
+              "To keep Revu secure, prevent abuse and fix problems. This is our legitimate interest.",
+              "To keep tax and payment records. The law requires it."
+            ]
+          },
+          {
+            "title": "Who processes it",
+            "text": [
+              "These companies handle data for us or provide part of the service:"
+            ],
+            "list": [
+              "Supabase: accounts, database and file storage",
+              "Google: hosting for the app, Google sign-in, fonts on this website and, for Pro voice audio, the text on the card",
+              "Stripe: payments on the web",
+              "Google Play and RevenueCat: payments on Android",
+              "jsDelivr: delivers stroke data, so it receives your IP address and the characters requested",
+              "GitHub: only if you report a bug there"
+            ]
+          },
+          {
+            "title": "Where it goes",
+            "text": [
+              "These companies may process data outside your country, including in the United States. Where the law requires safeguards for this, we rely on those in their data processing terms, such as standard contractual clauses."
+            ]
+          },
+          {
+            "title": "What others can see",
+            "text": [
+              "Decks you publish are public. Uploaded photos and audio are stored at web addresses that aren't listed anywhere, but anyone who has the address can open the file."
+            ]
+          },
+          {
+            "title": "How long we keep it",
+            "text": [
+              "We keep your data while you have an account and delete it within 30 days of your deletion request, apart from what's listed under “Delete your account”. Backups and provider logs may take a little longer to expire."
+            ]
+          },
+          {
+            "title": "Your rights",
+            "text": [
+              "Depending on where you live, you can ask us for a copy of your data, or ask us to correct it, delete it, or limit how we use it. You can also object to how we use it. Contact us and we'll reply within 30 days.",
+              "You can also complain to your local data protection authority."
+            ]
+          },
+          {
+            "title": "Children",
+            "text": [
+              "Revu isn't meant for children under 13. If you think a child has given us their data, contact us and we'll delete it."
+            ]
+          },
+          {
+            "title": "Changes to this policy",
+            "text": [
+              "We'll update the date at the top of the page, and tell you by email or in the app if a change is important."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Cookies",
+        "intro": "Revu doesn't set cookies for ads or analytics, so there are no cookie settings to manage. It does save a few things in your browser's local storage because it needs them to work.",
+        "items": [
+          {
+            "title": "What is saved on your device",
+            "list": [
+              "Your login session, so you stay signed in",
+              "Your language and theme",
+              "In the app, your study settings, today's active deck and the date of your last free Weak Cards session"
+            ]
+          },
+          {
+            "title": "How to remove it",
+            "text": [
+              "Log out to end your session, or clear the site data in your browser to remove everything. Your decks and progress are stored in your account, so they aren't affected."
+            ]
+          },
+          {
+            "title": "Other companies",
+            "text": [
+              "Google and Stripe may set their own cookies on their sign-in and payment pages. Our providers may also set technical cookies, for example for security."
+            ]
+          }
+        ]
+      }
     }
   }
 }

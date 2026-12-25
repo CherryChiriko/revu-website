@@ -3,12 +3,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTwitter,
   faGithub,
-  faDiscord,
 } from "@fortawesome/free-brands-svg-icons";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { useTranslation } from "react-i18next";
-import { ALGORITHM_PATH, homeHref } from "../../lib/links";
+import { ALGORITHM_PATH, LEGAL_PATH, homeHref } from "../../lib/links";
 
 
 export default function Footer() {
@@ -78,7 +77,7 @@ export default function Footer() {
                 { key: "how", href: "#how" },
                 { key: "science", href: ALGORITHM_PATH },
                 { key: "anki", href: "#features" },
-                { key: "faq", href: "#faq" },
+                { key: "faq", href: `${LEGAL_PATH}#faq` },
               ].map((item) => (
                 <li key={item.key}>
                   <a
@@ -101,10 +100,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               {[
-                { key: "terms", href: "#terms" },
-                { key: "privacy", href: "#privacy" },
-                { key: "cookies", href: "#cookies" },
-                { key: "support", href: "#support" },
+                { key: "terms", href: `${LEGAL_PATH}#terms` },
+                { key: "privacy", href: `${LEGAL_PATH}#privacy` },
+                { key: "cookies", href: `${LEGAL_PATH}#cookies` },
+                { key: "support", href: `${LEGAL_PATH}#support` },
               ].map((item) => (
                 <li key={item.key}>
                   <a
@@ -131,11 +130,6 @@ export default function Footer() {
                 icon: faGithub,
                 label: "GitHub",
                 href: "https://github.com/CherryChiriko/Revu",
-              },
-              {
-                icon: faDiscord,
-                label: "Discord",
-                href: "https://discord.com",
               },
             ].map((social) => (
               <a

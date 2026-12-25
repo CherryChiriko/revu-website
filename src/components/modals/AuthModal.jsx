@@ -6,6 +6,7 @@ import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { supabase } from "../../lib/supabase";
 import { useTranslation } from "react-i18next";
+import { LEGAL_PATH } from "../../lib/links";
 
 
 export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
@@ -142,6 +143,18 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
             {tr(mode === "signup" ? "auth.submitSignup" : "auth.submitLogin")}
           </button>
         </form>
+
+        {/* Shown when logging in too: Google can create an account from there */}
+        <p className={`text-center mt-4 text-xs leading-relaxed ${t.textSecondary}`}>
+          {tr("auth.agreement")}{" "}
+          <a href={`${LEGAL_PATH}#terms`} className="underline">
+            {tr("footer.links.terms")}
+          </a>
+          {" · "}
+          <a href={`${LEGAL_PATH}#privacy`} className="underline">
+            {tr("footer.links.privacy")}
+          </a>
+        </p>
 
         {/* Toggle Mode Footer */}
         <div className="text-center mt-6 text-xs">

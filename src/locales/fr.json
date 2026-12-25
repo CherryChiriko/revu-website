@@ -202,7 +202,7 @@
       "faq": "FAQ",
       "terms": "Conditions d’utilisation",
       "privacy": "Politique de confidentialité",
-      "cookies": "Paramètres des cookies",
+      "cookies": "Cookies",
       "support": "Contacter l’assistance"
     },
     "copyright": "© {{year}} Revu App. Tous droits réservés."
@@ -218,6 +218,7 @@
     "password": "Mot de passe",
     "submitSignup": "Commencer gratuitement",
     "submitLogin": "Se connecter",
+    "agreement": "En continuant, vous confirmez avoir au moins 13 ans et acceptez :",
     "checkInbox": "Consultez votre boîte de réception pour confirmer votre adresse e-mail.",
     "haveAccount": "Vous avez déjà un compte ?",
     "noAccount": "Vous n’avez pas de compte ?",
@@ -334,6 +335,281 @@
       "intro": "C’est la courbe du graphique ci-dessus. Elle donne votre probabilité de rappel à tout moment.",
       "legend": "R est la probabilité de rappel, t le nombre de jours depuis votre dernière révision et S la stabilité de la carte. Quand t est égal à S, R vaut 90 %.",
       "source": "Voir le code open source sur GitHub"
+    }
+  },
+  "legal": {
+    "metaTitle": "Mentions légales et assistance — Revu",
+    "title": "Mentions légales et assistance",
+    "lead": "Comment obtenir de l’aide, ce que vous acceptez en utilisant Revu et ce que deviennent vos données.",
+    "updated": "Dernière mise à jour : {{date}}",
+    "onThisPage": "Sur cette page",
+    "contact": {
+      "email": "Écrivez-nous",
+      "emailHint": "Pour votre compte, un paiement, une demande liée à vos données ou tout sujet personnel.",
+      "bugs": "Signaler un bug",
+      "bugsHint": "Les tickets GitHub sont publics : n’y indiquez ni votre adresse e-mail ni vos informations de paiement.",
+      "bugsLink": "Ouvrir un ticket sur GitHub"
+    },
+    "sections": {
+      "support": {
+        "title": "Contacter l’assistance",
+        "intro": "Dites-nous ce que vous faisiez, ce qui s’est passé et si vous utilisez Revu sur le Web ou sur Android. Une capture d’écran nous aide."
+      },
+      "faq": {
+        "title": "FAQ",
+        "items": [
+          {
+            "title": "Revu est-il gratuit ?",
+            "text": [
+              "Oui. Vous pouvez créer autant de paquets et de cartes que vous voulez et les réviser gratuitement. L’offre gratuite limite les nouvelles cartes de caractères par jour, les sessions de cartes difficiles et les imports ({{importLimit, number}} cartes par mois). Pro supprime ces limites."
+            ]
+          },
+          {
+            "title": "Comment résilier Pro ?",
+            "text": [
+              "Si vous avez payé sur le Web, ouvrez les paramètres de l’application et gérez-y votre facturation. Si vous avez payé sur Android, résiliez dans Google Play, rubrique Abonnements. Vous gardez Pro jusqu’à la fin de la période payée."
+            ]
+          },
+          {
+            "title": "Que deviennent mes cartes si je résilie ?",
+            "text": [
+              "Vous gardez vos paquets, vos cartes et votre progression. Votre compte repasse à l’offre gratuite et à ses limites."
+            ]
+          },
+          {
+            "title": "J’ai payé, mais je vois toujours l’offre gratuite.",
+            "text": [
+              "La mise à jour peut prendre un instant : rechargez d’abord l’application. Sur Android, ouvrez la liste des offres dans les paramètres et choisissez Restaurer les achats. Si cela ne suffit pas, contactez-nous."
+            ]
+          },
+          {
+            "title": "J’ai oublié mon mot de passe.",
+            "text": [
+              "Choisissez l’option de mot de passe oublié sur l’écran de connexion de l’application : nous vous enverrons un lien de réinitialisation par e-mail."
+            ]
+          },
+          {
+            "title": "Les autres peuvent-ils voir mes paquets ?",
+            "text": [
+              "Uniquement si vous publiez un paquet dans la bibliothèque. Tous les autres restent privés."
+            ]
+          }
+        ]
+      },
+      "delete-account": {
+        "title": "Supprimer votre compte",
+        "intro": "Dans l’application, ouvrez les paramètres, choisissez Gérer le compte, puis Supprimer le compte. La suppression est immédiate. Si vous n’avez plus accès à l’application, écrivez-nous depuis l’adresse associée à votre compte Revu : nous le supprimerons sous 30 jours et vous le confirmerons par e-mail.",
+        "items": [
+          {
+            "title": "Si vous payez Pro",
+            "text": [
+              "Supprimer votre compte met fin à un abonnement payé sur le Web. Cela n’arrête pas un abonnement payé via Google Play : résiliez-le d’abord dans Google Play."
+            ]
+          },
+          {
+            "title": "Ce que nous supprimons",
+            "text": [
+              "Votre profil, vos paquets, vos cartes, votre historique d’étude, ainsi que les photos et les fichiers audio que vous avez importés. Cette suppression est définitive."
+            ]
+          },
+          {
+            "title": "Ce qui reste",
+            "text": [
+              "Les copies que d’autres personnes ont faites de vos paquets publiés, les justificatifs de paiement que la loi nous oblige à conserver et l’audio de synthèse, qui n’est pas lié à votre compte."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "title": "Conditions d’utilisation",
+        "intro": "Revu est exploité par {{operator}}, basé dans le pays suivant : {{country}} (« nous »). En utilisant Revu, sur le Web ou sur Android, vous acceptez ces conditions.",
+        "items": [
+          {
+            "title": "Votre compte",
+            "text": [
+              "Vous devez avoir au moins 13 ans pour utiliser Revu. Si vous avez 13 ans ou plus mais que votre pays exige un âge plus élevé pour accepter ce type de conditions, un parent ou tuteur doit les accepter pour vous.",
+              "Utilisez une adresse e-mail à laquelle vous avez accès et gardez votre mot de passe pour vous. Vous êtes responsable de ce qui se passe sur votre compte."
+            ]
+          },
+          {
+            "title": "Vos cartes et vos paquets",
+            "text": [
+              "Ce que vous créez ou importez reste à vous. Vous nous autorisez à le stocker, à le traiter et à l’afficher dans la mesure nécessaire pour vous fournir Revu.",
+              "N’ajoutez que des contenus que vous avez le droit d’utiliser."
+            ]
+          },
+          {
+            "title": "La bibliothèque de paquets",
+            "text": [
+              "Lorsque vous publiez un paquet, tout le monde peut le voir, et les autres utilisateurs peuvent le copier dans leur compte et l’étudier gratuitement. Vous l’autorisez en le publiant. Si vous retirez ou supprimez le paquet, les copies déjà faites restent chez les personnes qui les ont créées.",
+              "Les paquets de la communauté viennent d’autres utilisateurs et nous ne les vérifions pas tous. Si un paquet enfreint ces conditions ou utilise votre travail sans autorisation, contactez-nous et nous l’examinerons. Nous pouvons retirer des paquets."
+            ]
+          },
+          {
+            "title": "Offres et paiement",
+            "text": [
+              "Le prix est affiché avant le paiement. Pro est renouvelé automatiquement chaque mois ou chaque année jusqu’à résiliation. L’offre À vie est un paiement unique qui vous donne Pro tant que Revu est disponible.",
+              "Les paiements passent par Stripe sur le Web et par Google Play sur Android. Si nous augmentons le prix de Pro, nous vous préviendrons avant qu’il ne s’applique à votre prochain renouvellement."
+            ]
+          },
+          {
+            "title": "Résiliation et remboursements",
+            "text": [
+              "Vous pouvez résilier Pro à tout moment et le garder jusqu’à la fin de la période payée.",
+              "Pour demander le remboursement d’un achat sur le Web, contactez-nous. Nous décidons au cas par cas. Google Play gère les remboursements des achats Android selon ses propres règles. Rien ici ne limite les droits de remboursement ou de rétractation que vous donne la loi de votre pays."
+            ]
+          },
+          {
+            "title": "Ce qui est interdit",
+            "text": [
+              "N’utilisez pas Revu pour :"
+            ],
+            "list": [
+              "enfreindre la loi ou les droits d’autrui",
+              "publier des contenus haineux, sexuels, trompeurs ou nuisibles",
+              "contourner les limites des offres ou revendre l’accès à Revu",
+              "attaquer, surcharger ou aspirer le service, ou tenter d’accéder aux données d’autres personnes"
+            ]
+          },
+          {
+            "title": "Évolution de Revu et fermeture de compte",
+            "text": [
+              "Nous pouvons modifier, ajouter ou retirer des fonctionnalités. Si nous décidons d’arrêter Revu, nous vous préviendrons dans un délai raisonnable.",
+              "Vous pouvez cesser d’utiliser Revu ou supprimer votre compte à tout moment. Nous pouvons suspendre ou fermer un compte qui enfreint ces conditions de façon grave ou répétée."
+            ]
+          },
+          {
+            "title": "Ce que nous ne pouvons pas promettre",
+            "text": [
+              "Revu vous aide à étudier, mais nous ne pouvons garantir ni un résultat d’examen, ni l’exactitude de chaque carte, traduction ou extrait audio. Le service peut parfois être indisponible. Gardez votre propre copie de tout ce que vous ne pouvez pas vous permettre de perdre.",
+              "Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes, et notre responsabilité totale est limitée à ce que vous nous avez payé au cours des 12 mois précédant la réclamation. Cela ne limite ni les responsabilités que la loi interdit de limiter, ni vos droits de consommateur."
+            ]
+          },
+          {
+            "title": "Droit applicable",
+            "text": [
+              "Ces conditions suivent le droit du pays suivant : {{country}}. Si vous êtes un consommateur, vous conservez aussi les protections de votre pays de résidence."
+            ]
+          },
+          {
+            "title": "Modification de ces conditions",
+            "text": [
+              "Nous pouvons mettre à jour ces conditions ; la date en haut de la page indique la dernière version. Si un changement vous concerne, nous vous préviendrons par e-mail ou dans l’application avant son entrée en vigueur."
+            ]
+          },
+          {
+            "title": "Travaux open source utilisés",
+            "list": [
+              "Planification FSRS : ts-fsrs, licence MIT",
+              "Animations des traits : Hanzi Writer, licence MIT",
+              "Tracés des kanas : adaptés d’AnimCJK, Arphic Public License"
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "intro": "Le responsable de vos données est {{operator}}, basé dans le pays suivant : {{country}}. Nous ne les vendons pas, n’affichons pas de publicité et n’utilisons aucun traceur publicitaire ou d’analyse d’audience.",
+        "items": [
+          {
+            "title": "Ce que nous collectons",
+            "list": [
+              "Compte : votre adresse e-mail, votre nom d’utilisateur et votre mot de passe (stocké uniquement sous forme hachée). Si vous vous connectez avec Google, nous recevons de Google votre nom et votre adresse e-mail.",
+              "Contenu d’étude : vos paquets, cartes et étiquettes, ainsi que les photos ou fichiers audio que vous importez.",
+              "Activité d’étude : vos évaluations, dates de révision, temps d’étude, séries et XP.",
+              "Réglages : votre langue, thème, objectifs et avatar. Nous utilisons aussi votre fuseau horaire pour savoir quand commence votre journée.",
+              "Achats : votre offre, son statut et sa date de renouvellement, ainsi que des identifiants de client et d’abonnement. Nous ne voyons jamais votre numéro de carte complet.",
+              "Données techniques : nos prestataires enregistrent des informations comme votre adresse IP et votre navigateur lorsque vous vous connectez.",
+              "Messages : ce que vous nous envoyez lorsque vous demandez de l’aide."
+            ]
+          },
+          {
+            "title": "Pourquoi nous les utilisons",
+            "list": [
+              "Pour gérer votre compte, planifier vos révisions, synchroniser vos appareils et traiter les paiements. C’est nécessaire pour fournir le service que vous avez demandé.",
+              "Pour sécuriser Revu, prévenir les abus et corriger les problèmes. C’est notre intérêt légitime.",
+              "Pour conserver les justificatifs fiscaux et de paiement. La loi l’exige."
+            ]
+          },
+          {
+            "title": "Qui les traite",
+            "text": [
+              "Ces entreprises traitent des données pour nous ou fournissent une partie du service :"
+            ],
+            "list": [
+              "Supabase : comptes, base de données et stockage de fichiers",
+              "Google : hébergement de l’application, connexion avec Google, polices de ce site et, pour l’audio Pro, le texte de la carte",
+              "Stripe : paiements sur le Web",
+              "Google Play et RevenueCat : paiements sur Android",
+              "jsDelivr : fournit les données de tracé et reçoit donc votre adresse IP et les caractères demandés",
+              "GitHub : seulement si vous y signalez un bug"
+            ]
+          },
+          {
+            "title": "Où elles vont",
+            "text": [
+              "Ces entreprises peuvent traiter des données hors de votre pays, notamment aux États-Unis. Lorsque la loi exige des garanties, nous nous appuyons sur celles prévues dans leurs conditions de traitement des données, comme les clauses contractuelles types."
+            ]
+          },
+          {
+            "title": "Ce que les autres peuvent voir",
+            "text": [
+              "Les paquets que vous publiez sont publics. Les photos et fichiers audio importés sont stockés à des adresses Web qui ne sont listées nulle part, mais toute personne disposant de l’adresse peut ouvrir le fichier."
+            ]
+          },
+          {
+            "title": "Combien de temps nous les gardons",
+            "text": [
+              "Nous gardons vos données tant que vous avez un compte et les supprimons sous 30 jours après votre demande, sauf ce qui est indiqué dans « Supprimer votre compte ». Les sauvegardes et les journaux de nos prestataires peuvent mettre un peu plus de temps à expirer."
+            ]
+          },
+          {
+            "title": "Vos droits",
+            "text": [
+              "Selon votre lieu de résidence, vous pouvez nous demander une copie de vos données, leur correction, leur suppression ou une limitation de leur utilisation. Vous pouvez aussi vous opposer à leur utilisation. Contactez-nous : nous répondrons sous 30 jours.",
+              "Vous pouvez aussi adresser une réclamation à l’autorité de protection des données de votre pays."
+            ]
+          },
+          {
+            "title": "Enfants",
+            "text": [
+              "Revu n’est pas destiné aux enfants de moins de 13 ans. Si vous pensez qu’un enfant nous a transmis ses données, contactez-nous et nous les supprimerons."
+            ]
+          },
+          {
+            "title": "Modification de cette politique",
+            "text": [
+              "Nous mettrons à jour la date en haut de la page et vous préviendrons par e-mail ou dans l’application si un changement est important."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Cookies",
+        "intro": "Revu ne dépose pas de cookies publicitaires ou d’analyse d’audience : il n’y a donc aucun réglage à gérer. Il enregistre en revanche quelques éléments dans le stockage local de votre navigateur, car il en a besoin pour fonctionner.",
+        "items": [
+          {
+            "title": "Ce qui est enregistré sur votre appareil",
+            "list": [
+              "Votre session, pour que vous restiez connecté",
+              "Votre langue et votre thème",
+              "Dans l’application, vos réglages d’étude, le paquet actif du jour et la date de votre dernière session gratuite de cartes difficiles"
+            ]
+          },
+          {
+            "title": "Comment les effacer",
+            "text": [
+              "Déconnectez-vous pour mettre fin à votre session, ou effacez les données du site dans votre navigateur pour tout supprimer. Vos paquets et votre progression sont enregistrés dans votre compte et ne sont pas touchés."
+            ]
+          },
+          {
+            "title": "Autres entreprises",
+            "text": [
+              "Google et Stripe peuvent déposer leurs propres cookies sur leurs pages de connexion et de paiement. Nos prestataires peuvent aussi déposer des cookies techniques, par exemple pour la sécurité."
+            ]
+          }
+        ]
+      }
     }
   }
 }

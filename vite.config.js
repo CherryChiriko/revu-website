@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         algorithm: path.resolve(__dirname, "algorithm/index.html"),
+        legal: path.resolve(__dirname, "legal/index.html"),
       },
     },
   },

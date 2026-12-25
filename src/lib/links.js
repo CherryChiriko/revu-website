@@ -3,3 +3,4 @@ export const homeHref = (href) =>
   href.startsWith("#") && window.location.pathname !== "/" ? `/${href}` : href;
 
 export const ALGORITHM_PATH = "/algorithm/";
+export const LEGAL_PATH = "/legal/";
