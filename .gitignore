@@ -26,3 +26,6 @@ dist-ssr
 .env
 
 decks/
+
+# app repo cloned by the Netlify build
+.revu-app/

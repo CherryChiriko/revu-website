@@ -1,5 +1,8 @@
 # The site imports plans, scheduler, logo and translations from the app repo
-# (@app in vite.config.js), so clone it next to this one before building.
+# (@app in vite.config.js). Netlify can only write inside this repo, so clone it here.
 [build]
-  command = "git clone --depth 1 https://github.com/CherryChiriko/my-app.git ../revu-app && npm run build"
+  command = "git clone --depth 1 https://github.com/CherryChiriko/my-app.git .revu-app && npm run build"
   publish = "dist"
+
+[build.environment]
+  REVU_APP_DIR = ".revu-app"

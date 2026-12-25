@@ -2,8 +2,8 @@
 // The app's own file would re-init the shared i18next instance and wipe the website's strings;
 // instead we reuse the website instance and add the app's strings underneath (website keys win).
 import i18n, { SUPPORTED_LANGUAGES } from "../i18n";
-import appEn from "../../../revu-app/src/locales/en.json";
-import appFr from "../../../revu-app/src/locales/fr.json";
+import appEn from "@app/locales/en.json";
+import appFr from "@app/locales/fr.json";
 
 i18n.addResourceBundle("en", "translation", appEn, true, false);
 i18n.addResourceBundle("fr", "translation", appFr, true, false);

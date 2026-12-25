@@ -3,9 +3,12 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import fs from "fs";
 
+// The app repo: next to this one locally, cloned to REVU_APP_DIR on Netlify (netlify.toml).
+const APP_DIR = path.resolve(__dirname, process.env.REVU_APP_DIR || "../revu-app");
+
 // revu-app's src/i18n.js would re-init the shared i18next instance and replace the website's
 // strings, so any app file importing it gets src/lib/appI18nShim.js instead.
-const APP_I18N = path.resolve(__dirname, "../revu-app/src/i18n");
+const APP_I18N = path.join(APP_DIR, "src/i18n");
 const appI18nShim = () => ({
   name: "app-i18n-shim",
   enforce: "pre",
@@ -45,8 +48,8 @@ export default defineConfig({
       { find: /^.*\/supabaseClient(\.js)?$/, replacement: path.resolve(__dirname, "src/lib/supabase.js") },
       // app components expect a Redux store; the website has none, so demos read fixed demo state
       { find: /^react-redux$/, replacement: path.resolve(__dirname, "src/lib/reduxDemoShim.js") },
-      { find: "@app", replacement: path.resolve(__dirname, "../revu-app/src") },
-      { find: "@assets", replacement: path.resolve(__dirname, "../revu-app/src/assets") },
+      { find: "@app", replacement: path.join(APP_DIR, "src") },
+      { find: "@assets", replacement: path.join(APP_DIR, "src/assets") },
     ],
   },
 });
