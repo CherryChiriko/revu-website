@@ -10,10 +10,10 @@ import { useTheme } from "../../context/ThemeContext";
 import { supabase } from "../../lib/supabase";
 import { useTranslation } from "react-i18next";
 import { FREE_IMPORT_LIMIT } from "../data/pricesData";
+import { APP_URL } from "../../lib/links";
 
 // Importing happens in the app: it asks the user to sign in if needed, shows the free plan
 // limit for their account, and lets them pick the cards to add.
-const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
 const PAGE_SIZE = 6; // two full rows on desktop
 
 // strip characters that have meaning in PostgREST filter syntax

@@ -11,6 +11,8 @@
     "features": "Fonctionnalités",
     "pricing": "Tarifs",
     "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "openApp": "Ouvrir l’app",
     "getStarted": "Commencer",
     "toggleMenu": "Afficher ou masquer le menu",
     "logoAlt": "Logo Revu",

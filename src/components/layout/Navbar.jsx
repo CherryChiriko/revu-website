@@ -9,7 +9,7 @@ import Button from "../ui/Button";
 import NavLink from "../ui/NavLink";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
-import { homeHref } from "../../lib/links";
+import { APP_URL, homeHref } from "../../lib/links";
 
 
 const NAV_LINKS = [
@@ -22,7 +22,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const { openLogin, openSignup } = useAuth();
+  const { user, openLogin, openSignup, logout } = useAuth();
   const isScrolled = useScrolled(10);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -64,15 +64,23 @@ export default function Navbar() {
           {/* Log in Button */}
           <button
             type="button"
-            onClick={openLogin}
+            onClick={user ? logout : openLogin}
+            title={user?.email}
             className={`hidden sm:inline-flex whitespace-nowrap text-sm font-medium transition-colors px-3 py-2 rounded-lg ${t.textSecondary} ${t.textHover}`}
           >
-            {tr("nav.login")}
+            {tr(user ? "nav.logout" : "nav.login")}
           </button>
 
           {/* Get Started CTA */}
-          <Button onClick={openSignup} variant="accent" size="md">
-            <span className="whitespace-nowrap">{tr("nav.getStarted")}</span>
+          <Button
+            href={user ? APP_URL : undefined}
+            onClick={user ? undefined : openSignup}
+            variant="accent"
+            size="md"
+          >
+            <span className="whitespace-nowrap">
+              {tr(user ? "nav.openApp" : "nav.getStarted")}
+            </span>
           </Button>
 
           {/* Mobile Menu Hamburger */}
@@ -133,11 +141,12 @@ export default function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openLogin();
+                  if (user) logout();
+                  else openLogin();
                 }}
                 className={`w-full text-center transition-colors py-2 rounded-lg ${t.textSecondary} ${t.textHover}`}
               >
-                {tr("nav.login")}
+                {tr(user ? "nav.logout" : "nav.login")}
               </button>
               <LanguageSwitcher className="self-center sm:hidden" />
             </div>

@@ -7,7 +7,8 @@ const USER_INPUT = ["wheel", "touchstart", "mousedown", "keydown"];
 // whenever the page changes height, until the visitor takes over.
 export default function useScrollToHash() {
   useEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
+    const id = window.location.hash.slice(1);
+    const target = id && document.getElementById(id);
     if (!target) return;
 
     // Observing also fires once straight away, which does the first scroll.

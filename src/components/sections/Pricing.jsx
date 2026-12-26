@@ -12,7 +12,7 @@ import { formatPrice, formatPercent } from "../../lib/format";
 import { useTheme } from "../../context/ThemeContext";
 import SegmentedControl from "../ui/SegmentedControl";
 
-const APP_URL = import.meta.env.VITE_APP_URL || "https://revu-6c99e.web.app";
+import { APP_URL } from "../../lib/links";
 
 export default function Pricing() {
   const [isAnnual, setIsAnnual] = useState(true);

@@ -30,6 +30,9 @@ export function AuthProvider({ children }) {
 
   const closeModal = () => setIsOpen(false);
 
+  // "local" keeps the user signed in on their other devices and in the app
+  const logout = () => supabase.auth.signOut({ scope: "local" });
+
   return (
     <AuthContext.Provider
       value={{
@@ -39,6 +42,7 @@ export function AuthProvider({ children }) {
         openLogin,
         openSignup,
         closeModal,
+        logout,
       }}
     >
       {children}

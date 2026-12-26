@@ -11,6 +11,8 @@
     "features": "Features",
     "pricing": "Pricing",
     "login": "Log in",
+    "logout": "Log out",
+    "openApp": "Open app",
     "getStarted": "Get Started",
     "toggleMenu": "Toggle navigation menu",
     "logoAlt": "Revu logo",
